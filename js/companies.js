@@ -28,7 +28,7 @@ window.GROWSTACK_COMPANIES = {
     description:
       'B2BData.tech is a B2B data intelligence and enrichment platform that helps businesses discover companies, identify decision-makers, enrich contact information and build targeted prospecting lists.',
     capabilities: ['Company discovery', 'Decision-maker identification', 'Contact data enrichment', 'Targeted prospecting lists'],
-    ceo: { name: 'Srikanth Inuganti', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/srikanth-inuganti-032188173/' },
+    ceo: { name: 'Srikanth Inuganti', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/srikanth-inuganti-032188173/', photo: 'assets/img/ceo-srikanth.jpg' },
     team: 3,
     website: 'https://b2bdata.tech/',
     accent: '#34503D', // muted forest green
