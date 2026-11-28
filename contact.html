@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Contact — Growstack AI</title>
+  <meta name="description" content="Start a conversation with Growstack AI about its products, partnerships or investment.">
+  <meta name="theme-color" content="#F4F1EA">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='4%204%20217%20217'%3E%3Cpath%20fill='%232DA771'%20fill-rule='evenodd'%20d='M115%20221%20L221%20141%20L221%20137%20L197%20114%20L197%20111%20L221%2088%20L221%2084%20L115%204%20L110%204%20L4%2084%20L4%2088%20L28%20111%20L28%20114%20L4%20137%20L4%20141%20L110%20221%20Z%20M114%20168%20L111%20168%20L96%20156%20L95%20111%20L89%20111%20L65%20130%20L61%20129%20L40%20113%20L112%2058%20L185%20112%20L164%20129%20L160%20130%20L136%20111%20L130%20111%20L129%20156%20Z'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header is-scrolled">
+    <div class="wrap header__inner">
+      <a class="logo" href="index.html" aria-label="Growstack AI — home">
+        <svg class="logo__mark" viewBox="4 4 217 217" aria-hidden="true"><path fill="#2DA771" fill-rule="evenodd" d="M115 221 L221 141 L221 137 L197 114 L197 111 L221 88 L221 84 L115 4 L110 4 L4 84 L4 88 L28 111 L28 114 L4 137 L4 141 L110 221 Z M114 168 L111 168 L96 156 L95 111 L89 111 L65 130 L61 129 L40 113 L112 58 L185 112 L164 129 L160 130 L136 111 L130 111 L129 156 Z"/></svg>
+        Growstack
+      </a>
+      <a class="header__contact" href="index.html">Back to Growstack</a>
+    </div>
+  </header>
+
+  <main id="main" class="contact-page">
+    <div class="wrap">
+      <div class="grid contact-page__grid">
+        <div class="contact-page__copy">
+          <p class="label rule-label">Contact</p>
+          <h1 class="display">Let’s <em>talk.</em></h1>
+          <p class="lede">
+            Whether it’s one of our products, a partnership or an investment conversation, the first step is the
+            same: tell us what you’re working on.
+          </p>
+          <div class="contact-page__direct">
+            <span class="label">Write directly</span>
+            <a href="mailto:prithvi@growstack.ai">prithvi@growstack.ai</a>
+          </div>
+          <figure class="contact-page__photo">
+            <img src="assets/img/contact.jpg" srcset="assets/img/contact-sm.jpg 700w, assets/img/contact.jpg 1400w" sizes="(max-width: 860px) 100vw, 40vw" alt="Repeating concrete window bays on a brutalist façade" width="1120" height="1400" loading="lazy" decoding="async">
+          </figure>
+        </div>
+
+        <form class="form" data-contact-form novalidate>
+          <fieldset class="form__topics">
+            <legend class="label">I’d like to discuss</legend>
+            <label><input type="radio" name="topic" value="Products" checked><span>Products</span></label>
+            <label><input type="radio" name="topic" value="Partnership"><span>Partnership</span></label>
+            <label><input type="radio" name="topic" value="Investment"><span>Investment</span></label>
+          </fieldset>
+          <div class="form__row">
+            <label class="field"><span class="field__label">Name</span><input type="text" name="name" autocomplete="name" required></label>
+            <label class="field"><span class="field__label">Company</span><input type="text" name="company" autocomplete="organization"></label>
+          </div>
+          <label class="field"><span class="field__label">Work email</span><input type="email" name="email" autocomplete="email" required></label>
+          <label class="field"><span class="field__label">Message</span><textarea name="message" rows="5" required></textarea></label>
+          <div class="form__foot">
+            <p class="form__note" data-form-note>Sending opens your email app with this message addressed to prithvi@growstack.ai.</p>
+            <button class="button" type="submit">Send message <span aria-hidden="true">→</span></button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/contact.js" defer></script>
+</body>
+</html>

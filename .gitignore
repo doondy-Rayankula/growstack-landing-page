@@ -1,0 +1,23 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Deployment config (contains account/project IDs)
+.vercel/
+
+# Original source photos dropped into the project root (processed copies live in assets/img)
+/Pipey.png
+/pipey2.png
+/pallav.png
+/PALLAV2.PNG
+/neerja.png
+/Naga raj.png
+
+# Unused original founder photo (the site uses the brick portrait)
+/assets/img/prithvi.jpg
+
+# Local env / secrets, if ever added
+.env
+.env.*
