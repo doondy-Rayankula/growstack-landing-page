@@ -220,6 +220,11 @@
     };
     placeLens();
     if (document.fonts) document.fonts.ready.then(placeLens);
+    // phones: the CEO sits below the image, so crop the space the laptop layout leaves for it and centre the logo
+    const phone = window.matchMedia('(max-width: 600px)');
+    const frameArt = () => lensArt.setAttribute('viewBox', phone.matches ? '262 60 736 660' : '0 0 1000 700');
+    frameArt();
+    if (phone.addEventListener) phone.addEventListener('change', frameArt);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       $$('animate', lensArt).forEach((a) => a.remove());
       $$('[data-lens-circle]', lensArt).forEach((c, i) => c.setAttribute('r', i === 2 ? '72' : '88'));   // the third circle is the ring's inner edge
@@ -592,7 +597,17 @@
   if (!header) return;
   const TOP = 80;
   let ticking = false;
-  const update = () => { ticking = false; header.classList.toggle('is-mini', window.scrollY > TOP); };
+  const small = window.matchMedia('(max-width: 860px)');
+  let lastY = window.scrollY;
+  const update = () => {
+    ticking = false;
+    const y = window.scrollY;
+    header.classList.toggle('is-mini', y > TOP);
+    // phones and tablets: slide the floating buttons away while reading down the page, bring them back on any scroll up
+    if (small.matches && Math.abs(y - lastY) > 6) header.classList.toggle('is-away', y > lastY && y > TOP);
+    if (!small.matches || y <= TOP) header.classList.remove('is-away');
+    lastY = y;
+  };
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
 })();

@@ -57,4 +57,4 @@ npx vercel deploy --prod
 
 ## Credits
 
-Photography via Unsplash (credited in the site footer). Company logos belong to their respective companies.
+Company logos belong to their respective companies.
