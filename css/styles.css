@@ -193,25 +193,15 @@ ul, ol { list-style: none; }
    FRAME 02 — Portfolio
    ========================================================================== */
 /* The portfolio follows straight on from the intro strip, so it needs less top space than other frames */
-.portfolio { padding-top: clamp(48px, 4.5vw, 66px); }
+.portfolio { padding-top: clamp(96px, 9vw, 120px); }   /* clears the floating logo on tablets and phones */
 .section-head { align-items: end; row-gap: 28px; margin-bottom: clamp(40px, 5vw, 72px); }
 .section-head__label { grid-column: 1 / -1; }
 .section-head__title { grid-column: 1 / 9; }
 .section-head__aside { grid-column: 10 / 13; justify-self: end; text-align: right; }
 
-.portfolio__grid { align-items: start; }
-.portfolio__col { display: flex; flex-direction: column; gap: clamp(40px, 4vw, 64px); }
-.portfolio__col--left  { grid-column: 1 / 7; }
-.portfolio__col--right { grid-column: 8 / 13; padding-top: clamp(56px, 7vw, 110px); }  /* stagger */
-.card--pipey   { width: 84%; }
-.card--b2bdata { width: 84%; align-self: flex-end; }
 
 .card { display: block; color: var(--ink); }
 .card__media { position: relative; overflow: hidden; background: var(--stone); }
-.card--turgo .card__media    { aspect-ratio: 3 / 2; }
-.card--b2bdata .card__media  { aspect-ratio: 4 / 5; }
-.card--pipey .card__media    { aspect-ratio: 4 / 5; }
-.card--voicecab .card__media { aspect-ratio: 4 / 3; }
 .card__parallax { position: absolute; inset: -6% 0; }
 .card__img {
   width: 100%; height: 100%; object-fit: cover;
@@ -224,7 +214,7 @@ ul, ol { list-style: none; }
 
 .card__meta {
   display: grid; grid-template-columns: auto auto 1fr auto; align-items: center; column-gap: 16px;
-  margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--ink);
+  margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--ink);
 }
 .card__index { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .08em; align-self: start; padding-top: 10px; }
 .card__titles { display: grid; gap: 2px; }
@@ -233,7 +223,7 @@ ul, ol { list-style: none; }
 .card__logo img { width: 100%; height: 100%; object-fit: contain; }
 .card__logo--tile { padding: 0; border: 0; background: none; }
 .card__logo--tile img { border-radius: 12px; }
-.card__name { font-family: var(--f-sans); font-size: clamp(24px, 2.2vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
+.card__name { font-family: var(--f-sans); font-size: clamp(26px, 2.5vw, 40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
 .card__category { font-family: var(--f-ui); font-size: 14px; }
 .card__arrow {
   display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--ink); border-radius: 50%;
@@ -243,86 +233,177 @@ ul, ol { list-style: none; }
 .card__arrow span { display: inline-block; transition: transform var(--t-card) var(--ease); }
 .card:hover .card__arrow, .card:focus-visible .card__arrow { background: var(--ink); color: var(--paper); }
 .card:hover .card__arrow span, .card:focus-visible .card__arrow span { transform: translate(2px, -2px); }
-/* Description = caption panel inside the image: slides up on hover, takes no layout space */
-.card__desc {
-  position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 1; max-width: 46ch;
-  padding: 14px 16px; background: var(--paper); color: var(--ink); font-size: 15px; line-height: 1.5;
-  border: 1px solid var(--stone);   /* keeps the panel distinct on light photos */
-  opacity: 0; transform: translateY(10px);
-  transition: opacity var(--t-text) var(--ease), transform var(--t-text) var(--ease);
+/* Description sits under the name, aligned with it */
+.card__desc { grid-column: 3 / -1; margin-top: 10px; max-width: 54ch; color: rgba(23, 25, 22, .72); font-size: 15.5px; line-height: 1.55; }
+/* Turgo: portrait card shows the full height of the square image; keep the person (left of centre) in frame */
+.card--turgo .card__img { object-position: 40% 88%; }   /* keep the person at the foot of the path in frame */
+.venture--turgo .ceo__img { object-position: 50% 0%; }  /* tall portrait: keep the top of the head */
+
+/* One company per screen, as an editorial spread: the story on one side, a layered visual
+   (company image on a panel in the company's own colour, CEO portrait card overlapping) on the other.
+   Sides alternate from screen to screen. */
+.ventures { list-style: none; margin: 0; padding: 0; display: grid; row-gap: clamp(88px, 11vw, 160px); }
+.venture { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 120px); align-items: center; }
+.venture--flip { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+.venture--flip .venture__text { order: 2; }
+.venture__text, .venture__stage { min-width: 0; }
+
+.venture__meta { display: flex; align-items: center; gap: 14px; font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--mute); }
+.venture__num { color: var(--ink); }
+.venture__rule { width: 40px; height: 1px; background: var(--ink); }
+.venture__name { display: flex; align-items: center; gap: clamp(14px, 1.4vw, 22px); margin-top: clamp(18px, 2.4vw, 32px); min-width: 0; overflow-wrap: anywhere; font-family: var(--f-sans); font-size: clamp(36px, 4.6vw, 96px); font-weight: 500; letter-spacing: -.045em; line-height: .95; }
+.venture__name .card__logo { flex: none; width: clamp(48px, 4.4vw, 76px); height: clamp(48px, 4.4vw, 76px); border-radius: 22%; }
+.venture__tagline { margin-top: clamp(14px, 1.6vw, 22px); max-width: 28ch; font-family: var(--f-sans); font-size: clamp(20px, 1.8vw, 32px); font-weight: 400; letter-spacing: -.02em; line-height: 1.2; }
+.venture__tagline em { font-family: var(--f-serif); font-style: italic; color: var(--accent); }
+.venture__desc { margin-top: clamp(12px, 1.4vw, 20px); max-width: 40ch; color: rgba(23, 25, 22, .7); font-size: clamp(15px, 1.05vw, 18px); line-height: 1.55; }
+.venture__steps { list-style: none; margin: clamp(16px, 1.8vw, 26px) 0 0; padding: 0; max-width: 46ch; border-top: 1px solid rgba(23, 25, 22, .14); }
+.venture__steps li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(23, 25, 22, .14); font-size: clamp(13px, .95vw, 15.5px); line-height: 1.45; color: rgba(23, 25, 22, .7); }
+.venture__steps strong { font-weight: 600; color: var(--ink); }
+.venture__step-n { font-family: var(--f-ui); font-size: 11.5px; font-weight: 500; letter-spacing: .08em; color: var(--accent); padding-top: 2px; }
+.venture__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: clamp(22px, 2.6vw, 36px); }
+.venture__cta {
+  display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-family: var(--f-ui); font-size: 14px; font-weight: 500;
+  transition: background-color .35s var(--ease);
 }
-.card:hover .card__desc, .card:focus-visible .card__desc { opacity: 1; transform: none; }
-/* Turgo's hand and plane sit centre-left, so its caption goes bottom-right */
-.card--turgo .card__desc { left: auto; right: 14px; }
-/* Touch screens have no hover: keep the caption visible */
-@media (hover: none) { .card__desc { opacity: 1; transform: none; font-size: 14px; padding: 12px 14px; } }
+.venture__cta span { display: inline-block; transition: transform .35s var(--ease); }
+.venture__cta:hover, .venture__cta:focus-visible { background: var(--accent); }
+.venture__cta:hover span, .venture__cta:focus-visible span { transform: translateX(4px); }
+.venture__site { padding: 6px 0; font-family: var(--f-ui); font-size: 14px; font-weight: 500; color: var(--ink); border-bottom: 1px solid rgba(23, 25, 22, .3); transition: border-color .35s var(--ease); }
+.venture__site:hover { border-color: var(--ink); }
+
+/* layered visual */
+.venture__stage { --off: clamp(18px, 2.2vw, 36px); position: relative; padding: 0 var(--off) var(--off) 0; }
+.venture--flip .venture__stage { padding: 0 0 var(--off) var(--off); }
+.venture--flip .venture__stage::before { inset: var(--off) var(--off) 0 0; }
+.venture__stage::before {   /* soft panel in the company's colour, offset behind the image */
+  content: ""; position: absolute; inset: var(--off) 0 0 var(--off); z-index: 0;
+  background: color-mix(in srgb, var(--accent) 11%, var(--paper));
+}
+.venture__visual { position: relative; z-index: 1; display: block; }
+.venture__visual .card__media { aspect-ratio: 4 / 3; }
+.venture--turgo .card__img { object-position: 40% 88%; }
+/* Turgo: the logo under a glass lens that swells and shrinks (lens drawn in SVG, see index.html) */
+.lens-media { background: #F1F2F4; }
+.lens-art { display: block; width: 100%; height: 100%; }
+.lens-media > .card__img { display: none; }   /* kept only as the source image for the detail panel */
+.venture--voicecab .card__img { object-position: 55% 50%; }
+
+.ceo {
+  position: absolute; z-index: 2; bottom: 9%; left: clamp(-72px, -4.5vw, -28px);
+  display: block; width: clamp(170px, 15vw, 270px); padding: 8px;
+  background: var(--white); color: var(--ink); border-radius: 6px;
+  box-shadow: 0 30px 60px -20px rgba(23, 25, 22, .35), 0 2px 6px rgba(23, 25, 22, .06);
+}
+.venture--flip .ceo { left: auto; right: clamp(-72px, -4.5vw, -28px); }
+.ceo__media { position: relative; display: block; overflow: hidden; aspect-ratio: 4 / 4.6; border-radius: 3px; background: var(--stone); }
+.ceo__img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform var(--t-zoom) var(--ease); }
+.venture--turgo .ceo__img { object-position: 50% 0%; }
+.ceo:hover .ceo__img, .ceo:focus-visible .ceo__img { transform: scale(1.05); }
+.ceo__meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 4px 4px; }
+.ceo__text { display: grid; gap: 1px; min-width: 0; }
+.ceo__name { font-family: var(--f-sans); font-size: clamp(14px, 1.05vw, 18px); font-weight: 600; letter-spacing: -.02em; line-height: 1.2; }
+.ceo__sub { font-family: var(--f-ui); font-size: 11.5px; color: var(--mute); }
+.ceo__in { flex: none; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--stone); color: var(--ink); transition: background-color .3s var(--ease), color .3s var(--ease); }
+.ceo__in svg { width: 13px; height: 13px; fill: currentColor; }
+.ceo:hover .ceo__in, .ceo:focus-visible .ceo__in { background: #0A66C2; color: #fff; }
+
+@media (max-width: 860px) {
+  .venture, .venture--flip { grid-template-columns: minmax(0, 1fr); row-gap: 40px; }
+  .venture .venture__text, .venture--flip .venture__text { order: 2; }
+  .venture__stage, .venture--flip .venture__stage { --off: 14px; padding: 0 var(--off) var(--off) 0; }
+  .venture--flip .venture__stage::before { inset: var(--off) 0 0 var(--off); }
+  .ceo, .venture--flip .ceo { left: auto; right: 22px; bottom: -32px; width: clamp(108px, 30vw, 170px); padding: 6px; }
+  .venture--turgo .ceo { left: 6px; right: auto; width: clamp(88px, 25vw, 170px); }   /* the Turgo artwork keeps its left third empty for the card */
+  .venture__text { padding-top: 24px; }
+  .venture__tagline { max-width: none; }
+}
+@media (max-width: 480px) {
+  .ceo__in { display: none; }   /* tiny cards: the whole card is still the LinkedIn link */
+  .ceo__name { font-size: 13px; }
+  .ceo__sub { font-size: 10.5px; }
+}
 
 /* ==========================================================================
-   FRAME 03 — Connected ecosystem
+   FRAME 04 — Connected ecosystem
    ========================================================================== */
-.eco__label { grid-column: 1 / -1; margin-bottom: 28px; }
-.eco__intro { grid-column: 1 / 9; }
-.eco__intro .heading { margin-bottom: 28px; }
-.eco__intro .lede { max-width: 52ch; }
-
-.system {
-  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(48px, .7fr) auto minmax(48px, .7fr) minmax(0, .85fr);
-  align-items: stretch; margin-top: clamp(64px, 9vw, 128px);
+.eco__wrap {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto;
+  column-gap: clamp(48px, 7vw, 140px); row-gap: 48px;
 }
-.system > * { min-width: 0; }
+.eco__left { grid-column: 1; grid-row: 1; }
+.eco__right { grid-column: 2; grid-row: 1 / span 2; align-self: center; position: relative; padding-left: 40px; --infra-h: 136px; }
+.eco__soon { grid-column: 1; grid-row: 2; align-self: end; }
+.eco__label { margin-bottom: 28px; }
+.eco__lede { margin-top: 24px; max-width: 30ch; color: var(--mute); font-size: clamp(16px, 1.3vw, 20px); line-height: 1.5; }
 
-.layers { border-top: 1px solid var(--rule-dark); }
-.layer {
-  display: grid; grid-template-columns: 32px 1fr; column-gap: 16px; align-items: baseline;
-  padding: 20px 0; border-bottom: 1px solid var(--rule-dark);
+/* The four platforms — the primary content */
+.caps { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule-dark); }
+.cap {
+  position: relative; display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; column-gap: 18px; align-items: center;
+  padding: 22px 0; border-bottom: 1px solid var(--rule-dark);
 }
-.layer__n { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--mute); transition: color .5s var(--ease); }
-.layer__verb { font-family: var(--f-serif); font-style: italic; font-size: clamp(22px, 2vw, 30px); line-height: 1.15; color: var(--mute); transition: color .5s var(--ease); }
-.layer__product { grid-column: 2; display: flex; align-items: center; gap: 10px; margin-top: 4px; font-family: var(--f-ui); font-size: 14px; color: var(--mute); transition: color .5s var(--ease); }
-.layer__product::before { content: ""; width: 7px; height: 7px; border-radius: 50%; border: 1px solid var(--mute); transition: background-color .5s var(--ease), border-color .5s var(--ease); }
-.layer.is-lit .layer__verb, .layer.is-lit .layer__n, .layer.is-lit .layer__product { color: var(--paper); }
-.layer.is-lit .layer__product::before { background: var(--sage); border-color: var(--sage); }
-
-.system { position: relative; }
-/* Connections are measured from the real layout and drawn in pixels by JS */
-.system__wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.system__wires path { fill: none; stroke: var(--mute); stroke-width: 1; }
-.system__wires .is-out { stroke: var(--sage); stroke-width: 1.5; }
-.system__wires circle { fill: var(--paper); }
-.wire { display: block; }
-
-.hub {
-  align-self: center; display: grid; justify-items: center; gap: 10px; padding: 26px 28px;
-  background: var(--paper); color: var(--ink); text-align: center;
+/* a node on the rail for each platform */
+.cap::before {
+  content: ""; position: absolute; left: -44px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px;
+  border-radius: 50%; background: var(--ink); border: 1px solid var(--sage);
 }
-.hub svg { width: 40px; height: 40px; }
-.hub__name { font-family: var(--f-sans); font-size: 19px; font-weight: 600; letter-spacing: -.03em; line-height: 1; }
-.hub .label { color: var(--ink); font-size: 11px; }
+.cap__n { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .08em; color: var(--mute); }
+.cap__text { display: grid; gap: 6px; }
+.cap__cat { font-family: var(--f-ui); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.cap__title { font-family: var(--f-sans); font-size: clamp(24px, 2.4vw, 40px); font-weight: 500; letter-spacing: -.03em; line-height: 1.08; color: var(--paper); }
+.cap__title em { font-family: var(--f-serif); font-weight: 400; letter-spacing: -.01em; }
+.cap__product {
+  display: inline-flex; align-items: center; gap: 10px; padding: 6px 0;
+  font-family: var(--f-ui); font-size: 15px; font-weight: 500; color: var(--paper); white-space: nowrap;
+  transition: color .35s var(--ease);
+}
+.cap__arrow { display: inline-block; color: var(--mute); transition: transform .35s var(--ease), color .35s var(--ease); }
+.cap__product:hover, .cap__product:focus-visible { color: var(--sage); }
+.cap__product:hover .cap__arrow, .cap__product:focus-visible .cap__arrow { color: var(--sage); transform: translateX(3px); }
 
-.destinations { display: flex; flex-direction: column; justify-content: space-around; gap: 16px; }
-.destination { padding: 18px 0 4px; border-top: 1px solid var(--paper); }
-.destination__name { font-family: var(--f-sans); font-size: clamp(24px, 2.3vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
-.destination__status { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; font-family: var(--f-ui); font-size: 13px; color: var(--mute); }
-.destination__status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--sage); flex: none; }
+/* Shared infrastructure: a rail runs from the platforms down into one compact Growstack bar */
+.eco__rail { position: absolute; left: 0; top: 0; bottom: calc(var(--infra-h) / 2); width: 1px; background: var(--sage); transform-origin: top; }
+.eco__infra {
+  position: relative; display: grid; align-content: center; row-gap: 14px;
+  height: var(--infra-h); margin-top: 28px; padding: 0 24px; border: 1px solid rgba(244, 241, 234, .16); border-radius: 4px;
+}
+.eco__infra::before { content: ""; position: absolute; left: -41px; top: 50%; width: 40px; height: 1px; background: var(--sage); }
+.eco__infra-name { display: flex; align-items: center; gap: 12px; font-family: var(--f-sans); font-size: 18px; font-weight: 600; letter-spacing: -.02em; }
+.eco__mark { width: 26px; height: 26px; flex: none; }
+.eco__infra-sub { margin-left: 4px; font-family: var(--f-ui); font-size: 11px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.eco__infra-ai { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 32px; padding-top: 14px; border-top: 1px solid rgba(244, 241, 234, .1); }
+.eco__infra-label { font-family: var(--f-ui); font-size: 12px; color: var(--mute); }
+.eco__ai { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-sans); font-size: 24px; font-weight: 500; letter-spacing: -.02em; color: var(--paper); }
+.eco__ai-logo { width: 38px; height: 38px; flex: none; }
+.eco__ai-logo--openai { fill: var(--paper); }
+.eco__ai-logo--claude { fill: #D97757; }
 
-.upcoming { margin-top: clamp(72px, 9vw, 128px); align-items: start; row-gap: 32px; }
-.upcoming__label { grid-column: 1 / 4; padding-top: 22px; }
-.upcoming__item { grid-column: span 4; padding-top: 20px; border-top: 1px dashed var(--mute); }
-.upcoming__item:first-of-type { grid-column: 5 / 9; }
-.upcoming__tag { display: inline-block; margin-bottom: 16px; padding: 4px 9px; border: 1px solid var(--mute); font-family: var(--f-ui); font-size: 11px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; }
-.upcoming__name { font-family: var(--f-sans); font-size: 24px; font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
-.upcoming__name span { color: var(--mute); }
-.upcoming__desc { color: var(--mute); font-size: 15.5px; margin-top: 6px; max-width: 34ch; }
+/* Coming soon — restrained, names only */
+.eco__soon { padding-top: 18px; border-top: 1px solid var(--rule-dark); }
+.eco__soon-list { list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-wrap: wrap; column-gap: 40px; row-gap: 14px; }
+.eco__soon-list li { display: flex; align-items: center; gap: 14px; }
+.eco__soon-img { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; flex: none; }
+.eco__soon-name { display: block; font-family: var(--f-sans); font-size: 20px; font-weight: 500; letter-spacing: -.02em; }
+.eco__soon-name span { color: var(--mute); }
+.eco__soon-text { display: grid; gap: 2px; }
+.eco__soon-person { font-family: var(--f-ui); font-size: 13px; color: var(--mute); }
 
 /* ==========================================================================
-   FRAME 04 — Investment vision
+   FRAME 05 — Investment vision
    ========================================================================== */
 .vision__label { grid-column: 1 / -1; margin-bottom: 28px; }
 .vision__title { grid-column: 1 / 12; }
 .vision__figure { margin-top: clamp(56px, 7vw, 96px); }
-.vision__media { position: relative; overflow: hidden; background: var(--stone); aspect-ratio: 16 / 9; }
+.vision__media { position: relative; overflow: hidden; background: var(--stone); aspect-ratio: 1 / 1; max-width: 760px; }
 .vision__parallax { position: absolute; inset: -8% 0; }
 .vision__img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+/* the supplied illustration keeps its colours and its built-in headline stays in frame */
+/* show the whole illustration (never crop its headline): it sits at the bottom of the frame
+   and the space above is filled with the illustration's own cream */
+.vision__img--colour { filter: none; object-fit: contain; object-position: 50% 100%; }
+.vision__media:has(.vision__img--colour) { background: rgb(249, 244, 240); }
+.vision__parallax--still { inset: 0; }
 .vision__credit { margin-top: 12px; font-family: var(--f-ui); font-size: 12px; }
 
 .vision__body { margin-top: clamp(56px, 7vw, 104px); row-gap: 40px; }
@@ -335,7 +416,7 @@ ul, ol { list-style: none; }
 .vision__note { font-size: 15.5px; line-height: 1.6; }
 
 /* ==========================================================================
-   FRAME 05 — Contact + footer
+   FRAME 06 — Contact + footer
    ========================================================================== */
 .closing { padding-bottom: 0; }
 .closing__label { grid-column: 1 / -1; margin-bottom: 28px; }
@@ -362,7 +443,7 @@ ul, ol { list-style: none; }
 .copy-btn { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding: 8px 12px; border: 1px solid var(--rule-dark); transition: color var(--t-card), border-color var(--t-card); }
 .copy-btn:hover { color: var(--paper); border-color: var(--mute); }
 
-.footer { background: var(--ink); color: var(--paper); padding: clamp(96px, 10vw, 160px) 0 40px; }
+.footer { background: var(--ink); color: var(--paper); padding: clamp(24px, 3vw, 48px) 0 40px; }
 .footer__top { row-gap: 48px; padding-top: 40px; border-top: 1px solid var(--rule-dark); }
 .footer__brand { grid-column: 1 / 6; }
 .footer__brand .logo { margin-bottom: 20px; }
@@ -462,6 +543,15 @@ ul, ol { list-style: none; }
 .company__caps { border-top: 1px solid rgba(244, 241, 234, .28); }
 .company__caps li { display: flex; align-items: baseline; gap: 14px; padding: 13px 0; border-bottom: 1px solid rgba(244, 241, 234, .28); font-size: 16px; }
 .company__caps li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--paper); flex: none; transform: translateY(-2px); }
+.company__steps { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(244, 241, 234, .28); }
+.company__steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(244, 241, 234, .28); font-size: 15.5px; line-height: 1.5; color: rgba(244, 241, 234, .78); }
+.company__steps strong { font-weight: 600; color: var(--paper); }
+.company__step-n { font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .08em; color: rgba(244, 241, 234, .6); padding-top: 2px; }
+.company__facts { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; margin: 0; }
+.company__facts > div { padding: 10px 0; border-top: 1px solid rgba(244, 241, 234, .28); }
+.company__facts dt { font-family: var(--f-ui); font-size: 10.5px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: rgba(244, 241, 234, .6); }
+.company__facts dd { margin: 3px 0 0; font-size: 14.5px; line-height: 1.45; color: var(--paper); }
+@media (max-width: 600px) { .company__facts { grid-template-columns: 1fr; } }
 
 .company__people { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding: 22px 0; border-top: 1px solid var(--paper); border-bottom: 1px solid var(--paper); margin-bottom: clamp(28px, 4vh, 40px); }
 .company__ceo { display: flex; align-items: center; gap: 16px; }
@@ -472,6 +562,10 @@ ul, ol { list-style: none; }
 .company__ceo-title { font-family: var(--f-ui); font-size: 13px; margin: 2px 0 6px; }
 .company__linkedin { font-family: var(--f-ui); font-size: 13px; font-weight: 500; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 .company__team { display: grid; justify-items: end; gap: 4px; text-align: right; }
+.company__est { justify-items: start; text-align: left; }
+/* room for descenders ("Aug", "Sep") so the date never touches its label */
+.company__people .company__team { gap: 10px; }
+.company__people .company__team-num { line-height: 1.05; }
 .company__team-num { font-family: var(--f-sans); font-size: clamp(44px, 4vw, 64px); font-weight: 500; line-height: .9; letter-spacing: -.04em; }
 
 .company__cta {
@@ -567,6 +661,11 @@ ul, ol { list-style: none; }
   .company__people { padding: 10px 0; margin-bottom: 14px; }
   .company__photo, .company__monogram { width: 48px; height: 48px; }
   .company__team-num { font-size: 36px; }
+}
+@media (min-width: 861px) and (max-width: 1100px) and (max-height: 820px) {
+  .company__body { padding-top: 52px; padding-bottom: 16px; }
+  .company__desc { font-size: 14px; line-height: 1.45; }
+  .company__name { font-size: clamp(34px, 6vh, 52px); }
   .company__footer .company__cta { padding: 12px 20px; }
 }
 
@@ -629,13 +728,19 @@ html.company-open, html.company-open body { overflow: hidden; }
    Responsive
    ========================================================================== */
 @media (max-width: 1100px) {
-  .system { grid-template-columns: minmax(0, 1.3fr) minmax(32px, .5fr) auto minmax(32px, .5fr) minmax(0, .9fr); }
   .vision__statement, .vision__side { grid-column: 1 / -1; }
   .footer__brand { grid-column: 1 / -1; }
   .footer__col, .footer__col:first-of-type { grid-column: span 4; }
 }
 
 @media (max-width: 860px) {
+  .eco__wrap { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 48px; }
+  .eco__left, .eco__right, .eco__soon { grid-column: 1; grid-row: auto; }
+  .eco__right { padding-left: 28px; }
+  .cap::before { left: -32px; }
+  .eco__infra::before { left: -29px; width: 28px; }
+  .eco__right { --infra-h: 136px; }
+  .eco__infra { padding: 0 16px; }
   .frame-index { display: none; }
   .intro { padding-top: 120px; }
   .intro__copy { grid-column: 1 / -1; }
@@ -643,36 +748,152 @@ html.company-open, html.company-open body { overflow: hidden; }
   .section-head__title { grid-column: 1 / -1; }
   .section-head__aside { grid-column: 1 / -1; justify-self: start; text-align: left; }
   /* Columns dissolve into one ordered list: 01 Turgo, 02 B2BData, 03 Pipey, 04 VoiceCab */
-  .portfolio__grid { display: flex; flex-direction: column; align-items: stretch; gap: clamp(48px, 8vw, 72px); }
-  .portfolio__col { display: contents; }
-  .card--turgo { order: 1; } .card--b2bdata { order: 2; } .card--pipey { order: 3; } .card--voicecab { order: 4; }
-  .card--b2bdata, .card--voicecab { width: 84%; align-self: flex-end; }
-  .card--pipey { width: 84%; align-self: flex-start; }
-  .eco__intro, .vision__title, .closing__title { grid-column: 1 / -1; }
 
-  /* Diagram becomes a vertical flow */
-  .system { grid-template-columns: 1fr; }
-  .system__wires { display: none; }
-  .wire { width: 1px; height: 56px; justify-self: center; background: var(--mute); }
-  .wire--out { background: var(--sage); }
-  .hub { justify-self: center; }
-  .destinations { flex-direction: row; gap: 20px; }
-  .destination { flex: 1; }
 
-  .upcoming__label, .upcoming__item, .upcoming__item:first-of-type { grid-column: 1 / -1; }
-  .upcoming__label { padding-top: 0; }
   .contact-page__copy, .form { grid-column: 1 / -1; }
 }
 
 @media (max-width: 600px) {
+  .cap { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+  .cap__n { display: none; }
+  .cap__product { justify-self: start; }
+  .eco__infra-ai { width: 100%; }
+  .eco__right { --infra-h: 172px; }
+  .eco__infra-ai { gap: 12px 24px; }
+  .eco__infra-label { width: 100%; }
+  .eco__ai { font-size: 20px; } .eco__ai-logo { width: 30px; height: 30px; }
   .header__inner { height: 68px; }
   .intro__foot > :nth-child(2) { display: none; }
-  .card--b2bdata, .card--voicecab, .card--pipey { width: 100%; }
   .card__meta { column-gap: 12px; }
   .vision__media { aspect-ratio: 4 / 5; }
   .pillar { grid-template-columns: 1fr; row-gap: 4px; }
   .footer__col, .footer__col:first-of-type { grid-column: span 6; }
+  .footer__col { gap: 2px; }
+  .footer__col a, .footer__col span { padding: 9px 0; }
+  .intro .text-link { padding: 8px 0; }
   .form__row { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================================
+   VIEWPORT FIT SYSTEM — laptops & desktops (landscape, ≥1024px wide)
+   Every frame is one screen tall. Type, spacing and media scale with the
+   viewport's width AND height (whichever is tighter), so each frame fits
+   a 1280×720 laptop as well as a 2560×1440 monitor.
+   Phones and portrait tablets keep the natural scrolling layout.
+   ========================================================================== */
+@media (min-width: 1024px) and (orientation: landscape) {
+  :root {
+    --head-clear: 88px;                         /* space for the floating header */
+    --gap-y: clamp(14px, 3.4vh, 52px);          /* vertical rhythm, height-aware */
+  }
+
+  /* Frames: one screen, content centred */
+  .frame {
+    min-height: 100vh; min-height: 100svh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding-top: calc(var(--head-clear) + 2vh); padding-bottom: 5vh;
+  }
+  .frame > .wrap { width: 100%; }
+
+  /* Height-aware type scale */
+  .display { font-size: clamp(38px, min(5.9vw, 8.6vh), 116px); }
+  .heading { font-size: clamp(30px, min(4.6vw, 7vh), 88px); }
+  .lede { font-size: clamp(15px, min(1.3vw, 2.2vh), 21px); }
+
+  /* 01 — Introduction */
+  .intro { padding-top: calc(var(--head-clear) + 1vh); padding-bottom: 2.5vh; }
+  .intro__eyebrow { margin-bottom: var(--gap-y); }
+  .intro__title { margin-bottom: calc(var(--gap-y) * .9); }
+  .intro__lede { margin-bottom: var(--gap-y); }
+  .intro__foot { margin-top: var(--gap-y); padding-top: 1.6vh; }
+  .founder { width: min(100%, calc((100svh - var(--head-clear) - 170px) / 1.02)); justify-self: end; }
+  .founder__caption { margin-top: 1.6vh; }
+
+  /* 02 — Portfolio: four screens, one company spread per screen. Screen 1 also carries the section heading. */
+  .portfolio {
+    --head-h: 15vh;
+    --pb: 6vh;
+    min-height: 0; display: block; padding-top: var(--head-clear); padding-bottom: 0;
+  }
+  .portfolio .section-head { height: var(--head-h); margin-bottom: 0; row-gap: 1.4vh; align-content: start; }
+  .portfolio .heading { font-size: clamp(30px, min(4.6vw, 7vh), 80px); }
+  .ventures { row-gap: 0; }
+  .venture { --vh: calc(100svh - var(--head-clear) - var(--pb)); height: 100svh; padding-top: var(--head-clear); padding-bottom: var(--pb); }
+  .venture:first-child { --vh: calc(100svh - var(--head-clear) - var(--head-h) - var(--pb)); height: calc(100svh - var(--head-clear) - var(--head-h)); padding-top: 0; }
+  .venture__stage { align-self: center; }
+  .venture__visual .card__media { aspect-ratio: auto; height: calc(var(--vh) - var(--off) - 6vh); }
+  .venture__name { font-size: clamp(36px, min(4.4vw, 9vh), 104px); margin-top: 2.6vh; }
+  .venture__tagline { font-size: clamp(18px, min(1.8vw, 3.3vh), 34px); margin-top: 1.8vh; }
+  .venture__desc { font-size: clamp(14px, min(1.05vw, 2vh), 18px); margin-top: 1.6vh; }
+  .venture__actions { margin-top: 3.4vh; }
+  .venture__steps { margin-top: 2.2vh; }
+  .venture__steps li { padding: .9vh 0; font-size: clamp(12.5px, min(.95vw, 1.75vh), 16px); }
+  .venture:first-child .venture__tagline { font-size: clamp(17px, min(1.6vw, 3vh), 30px); }
+  .ceo { width: min(15vw, calc(var(--vh) * .34), 280px); }
+
+  /* 04 — Vision: one screen, text column beside a full-height colonnade photo */
+  .vision { padding-top: calc(var(--head-clear) + 1vh); padding-bottom: 5vh; }
+  .vision > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "head fig" "body fig";
+    column-gap: clamp(40px, 5vw, 96px);
+    height: calc(100svh - var(--head-clear) - 1vh - 5vh);
+  }
+  .vision > .wrap > .grid:first-child { grid-area: head; display: block; }
+  .vision__label { margin-bottom: var(--gap-y); }
+  .vision .heading { font-size: clamp(32px, min(4.5vw, 7.6vh), 96px); line-height: 1.04; }
+  .vision__figure { grid-area: fig; margin: 0; min-height: 0; }
+  .vision__media { aspect-ratio: auto; height: 100%; }
+  .vision__media { max-width: none; }
+  .vision__body { grid-area: body; margin-top: 0; display: flex; flex-direction: column; justify-content: space-between; gap: var(--gap-y); min-height: 0; padding-top: calc(var(--gap-y) * 1.6); }
+  .vision__statement { font-size: clamp(18px, min(1.8vw, 3.1vh), 32px); line-height: 1.4; max-width: 34ch; }
+  .vision__side { display: block; }
+  .pillars { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
+  .pillar { display: block; padding: 1.8vh 0 0; border-bottom: 0; }
+  .pillar__name { font-size: clamp(24px, min(2.4vw, 4vh), 44px); margin-bottom: 1vh; }
+  .pillar__text { font-size: clamp(14px, min(1.1vw, 1.95vh), 18px); line-height: 1.5; }
+  .vision__note { display: none; }
+
+  /* Ecosystem: one screen — heading left, platforms + infrastructure right, coming soon bottom-left */
+  .eco { padding-top: calc(var(--head-clear) + 1vh); padding-bottom: 5vh; }
+  .eco__wrap { height: calc(100svh - var(--head-clear) - 1vh - 5vh); row-gap: var(--gap-y); }
+  .eco__title { font-size: clamp(30px, min(4.1vw, 6.8vh), 96px); }
+  .eco__lede { margin-top: calc(var(--gap-y) * .9); font-size: clamp(15px, min(1.3vw, 2.3vh), 24px); }
+  .cap { padding: clamp(10px, 2.3vh, 30px) 0; }
+  .cap__title { font-size: clamp(20px, min(2.3vw, 4.1vh), 50px); }
+  .eco__infra { margin-top: calc(var(--gap-y) * 1.1); }
+  .eco__label { margin-bottom: var(--gap-y); }
+
+  /* 05 — Contact */
+  .closing { min-height: 0; padding-bottom: clamp(40px, 6vh, 80px); }  /* contact flows straight into the footer — no forced full-screen gap */
+  .closing__label { margin-bottom: var(--gap-y); }
+  .closing__cta { margin-top: calc(var(--gap-y) * 1.4); padding-top: 2.4vh; }
+  .talk { font-size: clamp(56px, min(10vw, 17vh), 176px); }
+}
+
+/* Large monitors (≥1800px wide, ≥1000px tall): let the layout and type grow with the
+   screen instead of staying a 1440px column — still height-capped so frames fit. */
+@media (min-width: 1800px) and (min-height: 1000px) and (orientation: landscape) {
+  :root { --max: min(84vw, 2300px); --gutter: 4vw; --head-clear: 104px; }
+  body { font-size: 19px; }
+  .label, .frame-index { font-size: 13.5px; }
+  .display { font-size: clamp(38px, min(5.9vw, 8.6vh), 160px); }
+  .heading { font-size: clamp(30px, min(4.6vw, 7vh), 120px); }
+  .lede { font-size: clamp(15px, min(1.15vw, 2.2vh), 26px); }
+  .header__inner { height: 104px; }
+  .logo { font-size: 24px; } .logo svg { width: 38px; height: 38px; }
+  .header__contact { font-size: 15px; }
+  .talk { font-size: clamp(56px, min(10vw, 17vh), 230px); }
+  .email__addr { font-size: 32px; }
+}
+
+/* Short laptop screens (≤ 800px tall): tighten the rhythm a little more */
+@media (min-width: 1024px) and (orientation: landscape) and (max-height: 800px) {
+
+  :root { --head-clear: 76px; --gap-y: clamp(10px, 2.6vh, 24px); }
+  .intro__lede { font-size: 15px; line-height: 1.5; }
 }
 
 @media (prefers-reduced-motion: reduce) {

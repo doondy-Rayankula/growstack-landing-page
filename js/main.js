@@ -118,26 +118,42 @@
 
 
   /* ------------------------------------------------------------------
-   * Ecosystem diagram: connections are measured from the real layout
-   * (rows -> hub -> destinations) and drawn in pixels, so they always land
-   * exactly on their targets at any width.
+   * Ecosystem diagram: clean right-angled connectors with rounded corners,
+   * measured from the real layout (rows -> Growstack -> assistants) so they
+   * always land on their targets. Small dots travel along them to show the
+   * direction of flow (skipped for reduced motion).
    * ------------------------------------------------------------------ */
   const system = $('[data-system]');
   const wireSvg = system ? $('[data-wires]', system) : null;
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const wires = { in: [], out: [] };
+  const flowDots = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function buildWires() {
     if (!wireSvg) return;
-    const make = (cls) => {
+    const make = (cls, i) => {
       const path = document.createElementNS(SVG_NS, 'path');
-      path.setAttribute('pathLength', '1');
-      if (cls) path.setAttribute('class', cls);
+      path.id = 'wire-' + cls + '-' + i;
+      path.setAttribute('class', 'wire-' + cls);
       wireSvg.appendChild(path);
       return path;
     };
-    $$('.layer', system).forEach(() => wires.in.push(make('')));
-    $$('.destination', system).forEach(() => wires.out.push(make('is-out')));
+    const dot = (path, cls, begin) => {
+      const c = document.createElementNS(SVG_NS, 'circle');
+      c.setAttribute('r', '3');
+      c.setAttribute('class', 'dot-' + cls);
+      c.setAttribute('opacity', '0');
+      c.innerHTML =
+        '<animateMotion dur="2.8s" begin="' + begin + 's" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keyPoints="0;1" keySplines=".45 0 .35 1"><mpath href="#' + path.id + '"/></animateMotion>' +
+        '<animate attributeName="opacity" dur="2.8s" begin="' + begin + 's" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.12;.82;1"/>';
+      wireSvg.appendChild(c);
+    };
+    $$('.layer', system).forEach((_, i) => wires.in.push(make('in', i)));
+    $$('.destination', system).forEach((_, i) => wires.out.push(make('out', i)));
+    if (flowDots) {
+      wires.in.forEach((p, i) => dot(p, 'in', i * 0.35));
+      wires.out.forEach((p, i) => dot(p, 'out', 1.6 + i * 0.35));
+    }
     layoutWires();
   }
 
@@ -149,18 +165,33 @@
     const hub = $('.hub', system).getBoundingClientRect();
     const hubY = hub.top + hub.height / 2 - sys.top;
     const f = (n) => n.toFixed(1);
-    const curve = (x1, y1, x2, y2) => {
-      const mx = (x1 + x2) / 2;
-      return 'M' + f(x1) + ' ' + f(y1) + ' C ' + f(mx) + ' ' + f(y1) + ', ' + f(mx) + ' ' + f(y2) + ', ' + f(x2) + ' ' + f(y2);
+    // Horizontal -> vertical -> horizontal, with rounded corners
+    const elbow = (x1, y1, bx, y2, x2) => {
+      const dy = y2 - y1;
+      if (Math.abs(dy) < 1) return 'M' + f(x1) + ' ' + f(y1) + ' H' + f(x2);
+      const s = Math.sign(dy);
+      const r = Math.min(14, Math.abs(dy) / 2, Math.abs(bx - x1), Math.abs(x2 - bx));
+      return 'M' + f(x1) + ' ' + f(y1) + ' H' + f(bx - r) +
+        ' Q' + f(bx) + ' ' + f(y1) + ' ' + f(bx) + ' ' + f(y1 + s * r) +
+        ' V' + f(y2 - s * r) +
+        ' Q' + f(bx) + ' ' + f(y2) + ' ' + f(bx + r) + ' ' + f(y2) +
+        ' H' + f(x2);
     };
     const layersBox = $('.layers', system).getBoundingClientRect();
+    const inStart = layersBox.right - sys.left + 12;
+    const inEnd = hub.left - sys.left - 8;
+    const inBus = inStart + (inEnd - inStart) * 0.62;
     $$('.layer', system).forEach((layer, i) => {
       const r = layer.getBoundingClientRect();
-      wires.in[i].setAttribute('d', curve(layersBox.right - sys.left + 16, r.top + r.height / 2 - sys.top, hub.left - sys.left - 10, hubY));
+      wires.in[i].setAttribute('d', elbow(inStart, r.top + r.height / 2 - sys.top, inBus, hubY, inEnd));
     });
-    $$('.destination__name', system).forEach((name, i) => {
+    const outStart = hub.right - sys.left + 8;
+    const names = $$('.destination__name', system);
+    const outEnd = names.length ? names[0].getBoundingClientRect().left - sys.left - 16 : outStart;
+    const outBus = outStart + (outEnd - outStart) * 0.38;
+    names.forEach((name, i) => {
       const r = name.getBoundingClientRect();
-      wires.out[i].setAttribute('d', curve(hub.right - sys.left + 10, hubY, r.left - sys.left - 16, r.top + r.height / 2 - sys.top));
+      wires.out[i].setAttribute('d', elbow(outStart, hubY, outBus, r.top + r.height / 2 - sys.top, outEnd));
     });
   }
 
@@ -173,11 +204,34 @@
   if (document.fonts) document.fonts.ready.then(layoutWires);
 
   /* ------------------------------------------------------------------
+   * Turgo artwork: keep the glass lens centred on the "o" of the wordmark
+   * ------------------------------------------------------------------ */
+  const lensArt = $('[data-lens-art]');
+  if (lensArt) {
+    const placeLens = () => {
+      const word = $('[data-lens-word]', lensArt);
+      try {
+        const box = word.getExtentOfChar(word.textContent.length - 1);
+        const cx = box.x + box.width / 2;
+        const cy = parseFloat(word.getAttribute('y')) - parseFloat(word.getAttribute('font-size')) * 0.265;
+        $$('[data-lens-circle]', lensArt).forEach((c) => { c.setAttribute('cx', cx.toFixed(1)); c.setAttribute('cy', cy.toFixed(1)); });
+        $$('[data-lens-zoom]', lensArt).forEach((g) => g.setAttribute('transform', 'translate(' + cx.toFixed(1) + ' ' + cy.toFixed(1) + ') scale(1.12) translate(' + (-cx).toFixed(1) + ' ' + (-cy).toFixed(1) + ')'));
+      } catch (e) { /* keep the default position */ }
+    };
+    placeLens();
+    if (document.fonts) document.fonts.ready.then(placeLens);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      $$('animate', lensArt).forEach((a) => a.remove());
+      $$('[data-lens-circle]', lensArt).forEach((c, i) => c.setAttribute('r', i === 2 ? '72' : '88'));   // the third circle is the ring's inner edge
+    }
+  }
+
+  /* ------------------------------------------------------------------
    * Static fallback: show the diagram fully lit and stop here
    * ------------------------------------------------------------------ */
   const layers = $$('.layer');
+  layers.forEach((l) => l.classList.add('is-lit'));
   if (!canAnimate) {
-    layers.forEach((l) => l.classList.add('is-lit'));
     initUtilities();
     return;
   }
@@ -249,40 +303,33 @@
   }
 
   /* ------------------------------------------------------------------
-   * Frame 03 — draw the connections as the diagram scrolls through
+   * Frame 03 — the diagram settles in once: connectors fade in, then
+   * Growstack, then the assistants. The flow dots keep moving after.
    * ------------------------------------------------------------------ */
-  const desktopDiagram = window.matchMedia('(min-width: 861px)');
   if (system) {
     const hub = $('.hub', system);
     const destinations = $$('.destination', system);
-    gsap.set([...wires.in, ...wires.out], { strokeDasharray: 1, strokeDashoffset: 1 });
-    gsap.set([hub, ...destinations], { opacity: 0.35 });
+    gsap.timeline({ scrollTrigger: { trigger: system, start: 'top 72%', once: true } })
+      .from(wireSvg, { opacity: 0, duration: 0.9, ease: 'power1.out' })
+      .from(hub, { opacity: 0, duration: 0.6, ease: 'power1.out' }, 0.2)
+      .from(destinations, { opacity: 0, duration: 0.6, ease: 'power1.out', stagger: 0.12 }, 0.4);
+  }
 
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: {
-        trigger: system,
-        start: desktopDiagram.matches ? 'top 75%' : 'top 85%',
-        end: desktopDiagram.matches ? 'bottom 55%' : 'bottom 70%',
-        scrub: 0.6,
-      },
-    });
-    // Each layer lights up as its connection draws (and dims again when scrolling back)
-    wires.in.forEach((path, i) => tl.to(path, { strokeDashoffset: 0, duration: 1 }, i * 0.5));
-    tl.to(hub, { opacity: 1, duration: 0.4 }, 2.2)
-      .to(wires.out, { strokeDashoffset: 0, duration: 1, stagger: 0.2 }, 2.5)
-      .to(destinations, { opacity: 1, duration: 0.4, stagger: 0.2 }, 3.1);
-    tl.eventCallback('onUpdate', () => {
-      const t = tl.time();
-      layers.forEach((layer, i) => layer.classList.toggle('is-lit', t >= i * 0.5 + 0.15));
-    });
+  /* ------------------------------------------------------------------
+   * Ecosystem — the rail that joins the four platforms to Growstack draws down once
+   * ------------------------------------------------------------------ */
+  const ecoRail = $('.eco__rail');
+  if (ecoRail) {
+    gsap.from(ecoRail, { scaleY: 0, duration: 1.4, ease: 'power2.inOut',
+      scrollTrigger: { trigger: '.eco__right', start: 'top 75%', once: true } });
   }
 
   /* ------------------------------------------------------------------
    * Frame 04 — image opens from an inset to full width
    * ------------------------------------------------------------------ */
   const visionMedia = $('[data-vision-media]');
-  if (visionMedia) {
+  // Skipped for the artwork with words in it: the side inset cuts off its first letters.
+  if (visionMedia && !visionMedia.querySelector('.vision__img--colour')) {
     gsap.fromTo(visionMedia, { clipPath: 'inset(0% 7% 0% 7%)' }, {
       clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
       scrollTrigger: { trigger: visionMedia, start: 'top 90%', end: 'top 30%', scrub: true },
@@ -342,20 +389,34 @@
       caps.textContent = '';
       d.capabilities.forEach((c) => { const li = document.createElement('li'); li.textContent = c; caps.appendChild(li); });
 
-      q('[data-company-ceo]').textContent = d.ceo.name;
-      q('[data-company-ceo-title]').textContent = d.ceo.title;
-      const li = q('[data-company-linkedin]');
-      li.href = d.ceo.linkedin;
-      li.setAttribute('aria-label', d.ceo.name + ' on LinkedIn (opens in a new tab)');
-      const photo = q('[data-company-photo]');
-      const initials = q('[data-company-initials]');
-      if (d.ceo.photo) {
-        photo.src = d.ceo.photo; photo.alt = 'Portrait of ' + d.ceo.name;
-        photo.hidden = false; initials.hidden = true;
-      } else {
-        initials.textContent = d.ceo.name.split(/\s+/).map((w) => w[0]).join('').slice(0, 2);
-        photo.hidden = true; initials.hidden = false;
-      }
+      // Optional richer content: "How it works" steps (shown instead of the capabilities list) and "At a glance" facts
+      const steps = d.steps || [];
+      const facts = d.facts || [];
+      q('[data-company-caps-wrap]').hidden = steps.length > 0;
+      q('[data-company-steps-wrap]').hidden = steps.length === 0;
+      q('[data-company-facts-wrap]').hidden = facts.length === 0;
+      const stepList = q('[data-company-steps]');
+      stepList.textContent = '';
+      steps.forEach((st, i) => {
+        const li = document.createElement('li');
+        const n = document.createElement('span'); n.className = 'company__step-n'; n.textContent = String(i + 1).padStart(2, '0');
+        const body = document.createElement('span');
+        const strong = document.createElement('strong'); strong.textContent = st.title;
+        body.append(strong, ' — ' + st.text);
+        li.append(n, body);
+        stepList.appendChild(li);
+      });
+      const factList = q('[data-company-facts]');
+      factList.textContent = '';
+      facts.forEach((f) => {
+        const row = document.createElement('div');
+        const dt = document.createElement('dt'); dt.textContent = f.label;
+        const dd = document.createElement('dd'); dd.textContent = f.value;
+        row.append(dt, dd);
+        factList.appendChild(row);
+      });
+
+      q('[data-company-established]').textContent = d.established || '';
       q('[data-company-team]').textContent = String(d.team);
 
       const cta = q('[data-company-cta]');
@@ -451,9 +512,9 @@
       else finish();
     }
 
-    // Cards: open the detail view (modifier-clicks still open the product site in a new tab)
+    // Cards (and ecosystem product links): open the detail view (modifier-clicks still open the product site in a new tab)
     document.addEventListener('click', (e) => {
-      const card = e.target.closest('.card[data-company]');
+      const card = e.target.closest('a[data-company]');
       if (!card || e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
       lastTrigger = card;

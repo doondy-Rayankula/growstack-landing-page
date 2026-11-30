@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500&amp;display=swap">
   <link rel="preload" as="image" href="assets/img/prithvi-brick.webp" type="image/webp">
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=20261201t">
 
   <!-- Hide animated elements only when motion will actually run; fail open after 3s. -->
   <script>
@@ -93,7 +93,7 @@
       </div>
     </section>
 
-    <!-- ===================== FRAME 02 — PORTFOLIO ===================== -->
+    <!-- ===================== FRAME 02 — PORTFOLIO (one screen per company: company left, its CEO right) ===================== -->
     <section class="frame portfolio" id="portfolio" data-frame="02" data-frame-label="Portfolio" aria-labelledby="portfolio-title">
       <div class="wrap">
         <div class="grid section-head">
@@ -102,137 +102,223 @@
           <p class="label section-head__aside" data-reveal="fade">04 active platforms</p>
         </div>
 
-        <div class="grid portfolio__grid">
-          <!-- Two independent columns (no shared rows) so the staggered cards don't leave gaps.
-               On small screens the columns dissolve and cards follow 01 → 04. -->
-          <ul class="portfolio__col portfolio__col--left">
-            <li class="card--turgo">
-              <a class="card" href="https://turgo.ai/" data-company="turgo">
-                <div class="card__media" data-reveal="clip">
-                  <div class="card__parallax" data-parallax="6">
-                    <img class="card__img card__img--colour" src="assets/img/turgo.jpg" srcset="assets/img/turgo-sm.jpg 900w, assets/img/turgo.jpg 1800w" sizes="(max-width: 860px) 100vw, 58vw" alt="A hand launching a paper plane at a sunlit aeroplane window" width="1800" height="1200" loading="lazy" decoding="async">
-                  </div>
-                    <p class="card__desc">AI agents that automate lead generation, multichannel outreach and campaigns — helping B2B teams win customers faster.</p>
-                </div>
-                <div class="card__meta">
-                  <span class="card__index">01</span>
-                  <span class="card__logo" aria-hidden="true"><img src="assets/img/logos/turgo.svg" alt="" width="44" height="44" loading="lazy"></span>
-                <span class="card__titles"><span class="card__name">Turgo.ai</span><span class="card__category">AI Revenue Automation</span></span>
-                  <span class="card__arrow" aria-hidden="true"><span>→</span></span>
-                </div>
-                <span class="sr-only">— view company details</span>
+        <ol class="ventures">
+          <li class="venture venture--turgo" style="--accent: #1E2A44">
+            <div class="venture__text">
+              <p class="venture__meta" data-reveal="fade"><span class="venture__num">01</span><span class="venture__rule" aria-hidden="true"></span><span>AI Marketing &amp; Revenue Engine</span></p>
+              <h3 class="venture__name" data-reveal="fade"><span class="card__logo" aria-hidden="true"><img src="assets/img/logos/turgo.svg" alt="" width="44" height="44" loading="lazy"></span><span>Turgo.ai</span></h3>
+              <p class="venture__tagline" data-reveal="fade">Big-company autonomous marketing <em>for B2B SaaS and services.</em></p>
+              <p class="venture__desc" data-reveal="fade">Turgo finds companies that are ready to buy, reaches them on LinkedIn, email, WhatsApp and ads, and follows up until the meeting is booked — while you approve every message.</p>
+              <ol class="venture__steps" data-reveal="fade" aria-label="How Turgo works">
+                <li><span class="venture__step-n">01</span><span><strong>Learns your business</strong> — your buyers, message and voice, from your website.</span></li>
+                <li><span class="venture__step-n">02</span><span><strong>Runs every channel</strong> — email, LinkedIn, WhatsApp, content and paid ads.</span></li>
+                <li><span class="venture__step-n">03</span><span><strong>Books the meeting</strong> — replies handled, follow-ups sent, your CRM kept up to date.</span></li>
+              </ol>
+              <div class="venture__actions" data-reveal="fade">
+                <a class="venture__cta" href="https://turgo.ai/" data-company="turgo">View company <span aria-hidden="true">→</span></a>
+                <a class="venture__site" href="https://turgo.ai/" target="_blank" rel="noopener">turgo.ai <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div class="venture__stage">
+              <a class="card venture__visual" href="https://turgo.ai/" data-company="turgo" aria-label="Turgo.ai — view company details"><div class="card__media lens-media" data-reveal="clip">
+              <svg class="lens-art" data-lens-art viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Turgo.ai logo">
+                <defs>
+                  <clipPath id="lensClip"><circle data-lens-circle cx="800" cy="372" r="74"><animate attributeName="r" dur="10s" repeatCount="indefinite" values="74;74;1300;1300;74" keyTimes="0;.12;.52;.62;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1"/></circle></clipPath>
+                  <mask id="lensRing" maskUnits="userSpaceOnUse" x="-600" y="-600" width="2200" height="1900">
+                    <rect x="-600" y="-600" width="2200" height="1900" fill="#000"/>
+                    <circle data-lens-circle cx="800" cy="372" r="74" fill="#fff"><animate attributeName="r" dur="10s" repeatCount="indefinite" values="74;74;1300;1300;74" keyTimes="0;.12;.52;.62;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1"/></circle>
+                    <circle data-lens-circle cx="800" cy="372" r="58" fill="#000"><animate attributeName="r" dur="10s" repeatCount="indefinite" values="58;58;1190;1190;58" keyTimes="0;.12;.52;.62;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1"/></circle>
+                  </mask>
+                  <filter id="lensFringe" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+                    <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+                    <feOffset in="r" dx="-7" dy="-2" result="r2"/>
+                    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+                    <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+                    <feOffset in="b" dx="7" dy="2" result="b2"/>
+                    <feBlend mode="screen" in="r2" in2="g" result="rg"/>
+                    <feBlend mode="screen" in="rg" in2="b2"/>
+                  </filter>
+                  <radialGradient id="lensGlass">
+                    <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".8" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset=".96" stop-color="#fff" stop-opacity=".5"/>
+                    <stop offset="1" stop-color="#C5CAD4" stop-opacity=".65"/>
+                  </radialGradient>
+                </defs>
+                <rect width="1000" height="700" fill="#F1F2F4"/>
+                <g id="turgo-art">
+                  <g transform="translate(352 150) scale(1.05)">
+                    <path d="M7.17467 33.463C12.2912 27.3582 19.8479 23.8318 27.8133 23.8318L72.8304 23.8318L57.5838 42.0235H9.15527e-05L7.17467 33.463Z" fill="#2DA771"/>
+<path d="M160.275 33.463C155.159 27.3582 147.602 23.8318 139.637 23.8318L94.6195 23.8318L109.866 42.0235H167.45L160.275 33.463Z" fill="#2DA771"/>
+<path d="M84.1513 0L53.6942 29.3296L84.1513 20.528L113.591 29.3296L84.1513 0Z" fill="#2DA771"/>
+<path fill-rule="evenodd" clip-rule="evenodd" d="M81.0084 9.43543C80.8775 9.83697 80.651 10.2007 80.3484 10.4954L70.904 19.6929C70.4238 20.1604 70.2313 20.8496 70.3996 21.4983C70.7062 22.68 69.8142 23.8329 68.5934 23.8329H48.8833C40.9181 23.833 33.362 27.36 28.2456 33.4647L24.7776 37.6025C23.3087 39.3551 24.5548 42.0252 26.8415 42.0252L63.7329 42.0243C64.4996 42.0243 65.23 41.6974 65.7409 41.1257L80.3413 24.785L81.7492 23.3519C82.8005 22.2817 84.5236 22.277 85.5808 23.3414L86.6626 24.4306L101.58 41.1257C102.091 41.6975 102.822 42.0243 103.588 42.0243L140.48 42.0252C142.766 42.0252 144.013 39.3551 142.544 37.6025L139.076 33.4647C133.959 27.36 126.402 23.833 118.437 23.8329H97.5647C96.3244 23.8329 95.4105 22.6729 95.7008 21.467C95.8535 20.8326 95.673 20.1641 95.2218 19.6927L86.6844 10.773C86.4064 10.4826 86.197 10.1337 86.0715 9.75186L85.9656 9.42954C85.1785 7.03498 81.7897 7.03901 81.0084 9.43543Z" fill="#2DA771"/>
+<path d="M74.1935 68.1267L74.2441 89.8224C74.2665 99.4234 82.056 107.195 91.6571 107.195V69.5262C91.6571 63.0786 93.502 56.7656 96.974 51.3326L102.853 42.1326L64.4368 42.1328L69.7621 51.478C72.6531 56.5514 74.1799 62.2875 74.1935 68.1267Z" fill="#2DA771"/>
+                  </g>
+                  <text data-lens-word x="336" y="440" font-family="General Sans, Inter, sans-serif" font-size="236" font-weight="600" letter-spacing="-10" fill="#121411">turgo</text>
+                  <text x="356" y="548" font-family="Inter, sans-serif" font-size="25" fill="#121411" fill-opacity=".72">AI marketing &amp; revenue engine</text>
+                  <text x="356" y="582" font-family="Inter, sans-serif" font-size="25" fill="#121411" fill-opacity=".72">for B2B SaaS and services.</text>
+                </g>
+                <g clip-path="url(#lensClip)">
+                  <g data-lens-zoom transform="translate(800 372) scale(1.12) translate(-800 -372)">
+                    <rect x="-300" y="-300" width="1600" height="1300" fill="#F1F2F4"/>
+                    <use href="#turgo-art"/>
+                  </g>
+                </g>
+                <g mask="url(#lensRing)">
+                  <g filter="url(#lensFringe)">
+                    <g data-lens-zoom transform="translate(800 372) scale(1.12) translate(-800 -372)">
+                      <rect x="-300" y="-300" width="1600" height="1300" fill="#F1F2F4"/>
+                      <use href="#turgo-art"/>
+                    </g>
+                  </g>
+                </g>
+                <circle data-lens-circle cx="800" cy="372" r="74" fill="url(#lensGlass)" stroke="#fff" stroke-opacity=".85" stroke-width="2"><animate attributeName="r" dur="10s" repeatCount="indefinite" values="74;74;1300;1300;74" keyTimes="0;.12;.52;.62;1" calcMode="spline" keySplines="0 0 1 1;.65 0 .25 1;0 0 1 1;.65 0 .25 1"/></circle>
+              </svg>
+              <img class="card__img" hidden src="assets/img/turgo.jpg" srcset="assets/img/turgo-sm.jpg 700w, assets/img/turgo.jpg 1254w" sizes="(max-width: 860px) 100vw, 46vw" alt="A person stepping onto a path that splits into looping routes, seen from above" width="1254" height="1254" loading="eager" decoding="async"></div></a>
+              <a class="ceo" href="https://www.linkedin.com/in/pallavtamaskar/" target="_blank" rel="noopener" data-parallax="5">
+                <span class="ceo__media"><img class="ceo__img" src="assets/img/lego-pallav.jpg" alt="Brick-built portrait of Pallav Tamaskar" width="656" height="1000" loading="lazy" decoding="async"></span>
+                <span class="ceo__meta">
+                  <span class="ceo__text">
+                    <span class="ceo__name">Pallav Tamaskar</span>
+                    <span class="ceo__sub">CEO · Team of 15</span>
+                  </span>
+                  <span class="ceo__in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                </span>
+                <span class="sr-only">— Pallav Tamaskar on LinkedIn (opens in a new tab)</span>
               </a>
-            </li>
-            <li class="card--pipey">
-              <a class="card" href="https://pipey.tech/" data-company="pipey">
-                <div class="card__media" data-reveal="clip">
-                  <div class="card__parallax" data-parallax="8">
-                    <img class="card__img card__img--colour" src="assets/img/pipey.jpg" alt="Illustration of two hands reaching towards each other, linked by a single red thread" width="727" height="1036" loading="lazy" decoding="async">
-                  </div>
-                    <p class="card__desc">Connects applications, APIs and services to synchronise data and automate workflows across systems.</p>
-                </div>
-                <div class="card__meta">
-                  <span class="card__index">03</span>
-                  <span class="card__logo" aria-hidden="true"><img src="assets/img/logos/pipey.svg" alt="" width="44" height="44" loading="lazy"></span>
-                <span class="card__titles"><span class="card__name">Pipey</span><span class="card__category">Integration Infrastructure</span></span>
-                  <span class="card__arrow" aria-hidden="true"><span>→</span></span>
-                </div>
-                <span class="sr-only">— view company details</span>
+            </div>
+          </li>
+          <li class="venture venture--b2bdata venture--flip" style="--accent: #34503D">
+            <div class="venture__text">
+              <p class="venture__meta" data-reveal="fade"><span class="venture__num">02</span><span class="venture__rule" aria-hidden="true"></span><span>B2B Data Intelligence</span></p>
+              <h3 class="venture__name" data-reveal="fade"><span class="card__logo" aria-hidden="true"><img src="assets/img/logos/b2bdata.svg" alt="" width="44" height="44" loading="lazy"></span><span>B2BData.tech</span></h3>
+              <p class="venture__tagline" data-reveal="fade">Find the right people. <em>Unlock the right opportunities.</em></p>
+              <p class="venture__desc" data-reveal="fade">Discover companies, identify decision-makers, enrich contacts and build targeted prospecting lists.</p>
+              <div class="venture__actions" data-reveal="fade">
+                <a class="venture__cta" href="https://b2bdata.tech/" data-company="b2bdata">View company <span aria-hidden="true">→</span></a>
+                <a class="venture__site" href="https://b2bdata.tech/" target="_blank" rel="noopener">b2bdata.tech <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div class="venture__stage">
+              <a class="card venture__visual" href="https://b2bdata.tech/" data-company="b2bdata" aria-label="B2BData.tech — view company details"><div class="card__media" data-reveal="clip"><div class="card__parallax" data-parallax="8"><img class="card__img" src="assets/img/b2bdata.jpg" srcset="assets/img/b2bdata-sm.jpg 800w, assets/img/b2bdata.jpg 1491w" sizes="(max-width: 860px) 84vw, 33vw" alt="Business professionals meeting and networking inside a sweeping glass ring" width="1491" height="1055" loading="lazy" decoding="async"></div></div></a>
+              <a class="ceo" href="https://www.linkedin.com/in/srikanth-inuganti-032188173/" target="_blank" rel="noopener" data-parallax="5">
+                <span class="ceo__media"><img class="ceo__img" src="assets/img/lego-srikanth.jpg" alt="Brick-built portrait of Srikanth Inuganti" width="914" height="1000" loading="lazy" decoding="async"></span>
+                <span class="ceo__meta">
+                  <span class="ceo__text">
+                    <span class="ceo__name">Srikanth Inuganti</span>
+                    <span class="ceo__sub">CEO · Team of 3</span>
+                  </span>
+                  <span class="ceo__in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                </span>
+                <span class="sr-only">— Srikanth Inuganti on LinkedIn (opens in a new tab)</span>
               </a>
-            </li>
-          </ul>
-          <ul class="portfolio__col portfolio__col--right">
-            <li class="card--b2bdata">
-              <a class="card" href="https://b2bdata.tech/" data-company="b2bdata">
-                <div class="card__media" data-reveal="clip">
-                  <div class="card__parallax" data-parallax="8">
-                    <img class="card__img" src="assets/img/b2bdata.jpg" srcset="assets/img/b2bdata-sm.jpg 650w, assets/img/b2bdata.jpg 1300w" sizes="(max-width: 860px) 84vw, 33vw" alt="Rows of labelled wooden card-catalogue drawers" width="1040" height="1300" loading="lazy" decoding="async">
-                  </div>
-                    <p class="card__desc">Discover companies, identify decision-makers, enrich contacts and build targeted prospecting lists.</p>
-                </div>
-                <div class="card__meta">
-                  <span class="card__index">02</span>
-                  <span class="card__logo" aria-hidden="true"><img src="assets/img/logos/b2bdata.svg" alt="" width="44" height="44" loading="lazy"></span>
-                <span class="card__titles"><span class="card__name">B2BData.tech</span><span class="card__category">B2B Data Intelligence</span></span>
-                  <span class="card__arrow" aria-hidden="true"><span>→</span></span>
-                </div>
-                <span class="sr-only">— view company details</span>
+            </div>
+          </li>
+          <li class="venture venture--voicecab" style="--accent: #6E5233">
+            <div class="venture__text">
+              <p class="venture__meta" data-reveal="fade"><span class="venture__num">03</span><span class="venture__rule" aria-hidden="true"></span><span>AI Voice Calling</span></p>
+              <h3 class="venture__name" data-reveal="fade"><span class="card__logo card__logo--tile" aria-hidden="true"><img src="assets/img/logos/voicecab.svg" alt="" width="44" height="44" loading="lazy"></span><span>VoiceCab</span></h3>
+              <p class="venture__tagline" data-reveal="fade">Conversations that move <em>businesses forward.</em></p>
+              <p class="venture__desc" data-reveal="fade">AI-powered calling that answers queries, qualifies leads and runs inbound and outbound operations.</p>
+              <div class="venture__actions" data-reveal="fade">
+                <a class="venture__cta" href="https://voicecab.tech/" data-company="voicecab">View company <span aria-hidden="true">→</span></a>
+                <a class="venture__site" href="https://voicecab.tech/" target="_blank" rel="noopener">voicecab.tech <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div class="venture__stage">
+              <a class="card venture__visual" href="https://voicecab.tech/" data-company="voicecab" aria-label="VoiceCab — view company details"><div class="card__media" data-reveal="clip"><div class="card__parallax" data-parallax="6"><img class="card__img" src="assets/img/voicecab.jpg" srcset="assets/img/voicecab-sm.jpg 900w, assets/img/voicecab.jpg 1800w" sizes="(max-width: 860px) 84vw, 50vw" alt="A black rotary telephone with its handset lifted on a white surface" width="1800" height="1200" loading="lazy" decoding="async"></div></div></a>
+              <a class="ceo" href="https://www.linkedin.com/in/neerjaarorabhatia/" target="_blank" rel="noopener" data-parallax="5">
+                <span class="ceo__media"><img class="ceo__img" src="assets/img/lego-neerja.jpg" alt="Brick-built portrait of Neerja Bhatia" width="1000" height="1000" loading="lazy" decoding="async"></span>
+                <span class="ceo__meta">
+                  <span class="ceo__text">
+                    <span class="ceo__name">Neerja Bhatia</span>
+                    <span class="ceo__sub">CEO · Team of 3</span>
+                  </span>
+                  <span class="ceo__in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                </span>
+                <span class="sr-only">— Neerja Bhatia on LinkedIn (opens in a new tab)</span>
               </a>
-            </li>
-            <li class="card--voicecab">
-              <a class="card" href="https://voicecab.tech/" data-company="voicecab">
-                <div class="card__media" data-reveal="clip">
-                  <div class="card__parallax" data-parallax="6">
-                    <img class="card__img" src="assets/img/voicecab.jpg" srcset="assets/img/voicecab-sm.jpg 900w, assets/img/voicecab.jpg 1800w" sizes="(max-width: 860px) 84vw, 50vw" alt="A black rotary telephone with its handset lifted on a white surface" width="1800" height="1200" loading="lazy" decoding="async">
-                  </div>
-                    <p class="card__desc">AI-powered calling that answers queries, qualifies leads and runs inbound and outbound operations.</p>
-                </div>
-                <div class="card__meta">
-                  <span class="card__index">04</span>
-                  <span class="card__logo card__logo--tile" aria-hidden="true"><img src="assets/img/logos/voicecab.svg" alt="" width="44" height="44" loading="lazy"></span>
-                <span class="card__titles"><span class="card__name">VoiceCab</span><span class="card__category">AI Voice Calling</span></span>
-                  <span class="card__arrow" aria-hidden="true"><span>→</span></span>
-                </div>
-                <span class="sr-only">— view company details</span>
+            </div>
+          </li>
+          <li class="venture venture--pipey venture--flip" style="--accent: #3E5068">
+            <div class="venture__text">
+              <p class="venture__meta" data-reveal="fade"><span class="venture__num">04</span><span class="venture__rule" aria-hidden="true"></span><span>Integration Infrastructure</span></p>
+              <h3 class="venture__name" data-reveal="fade"><span class="card__logo" aria-hidden="true"><img src="assets/img/logos/pipey.svg" alt="" width="44" height="44" loading="lazy"></span><span>Pipey</span></h3>
+              <p class="venture__tagline" data-reveal="fade">Connect everything. <em>Automate anything.</em></p>
+              <p class="venture__desc" data-reveal="fade">Connects applications, APIs and services to synchronise data and automate workflows across systems.</p>
+              <div class="venture__actions" data-reveal="fade">
+                <a class="venture__cta" href="https://pipey.tech/" data-company="pipey">View company <span aria-hidden="true">→</span></a>
+                <a class="venture__site" href="https://pipey.tech/" target="_blank" rel="noopener">pipey.tech <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
+              </div>
+            </div>
+            <div class="venture__stage">
+              <a class="card venture__visual" href="https://pipey.tech/" data-company="pipey" aria-label="Pipey — view company details"><div class="card__media" data-reveal="clip"><div class="card__parallax" data-parallax="8"><img class="card__img card__img--colour" src="assets/img/pipey.jpg" alt="Illustration of two hands reaching towards each other, linked by a single red thread" width="727" height="1036" loading="lazy" decoding="async"></div></div></a>
+              <a class="ceo" href="https://www.linkedin.com/in/nagaraj-manne-17168965/" target="_blank" rel="noopener" data-parallax="5">
+                <span class="ceo__media"><img class="ceo__img" src="assets/img/lego-nagaraj.jpg" alt="Brick-built portrait of Nagaraj Manne" width="1000" height="1000" loading="lazy" decoding="async"></span>
+                <span class="ceo__meta">
+                  <span class="ceo__text">
+                    <span class="ceo__name">Nagaraj Manne</span>
+                    <span class="ceo__sub">CEO · Team of 4</span>
+                  </span>
+                  <span class="ceo__in" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 1 1 0-4.125 2.062 2.062 0 0 1 0 4.125zM7.119 20.452H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+                </span>
+                <span class="sr-only">— Nagaraj Manne on LinkedIn (opens in a new tab)</span>
               </a>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ===================== FRAME 03 — CONNECTED ECOSYSTEM ===================== -->
     <section class="frame frame--dark eco" id="ecosystem" data-frame="03" data-frame-label="Ecosystem" data-dark aria-labelledby="eco-title">
-      <div class="wrap">
-        <div class="grid">
+      <div class="wrap eco__wrap">
+        <div class="eco__left">
           <p class="label rule-label eco__label" data-reveal="fade">The ecosystem</p>
-          <div class="eco__intro">
-            <h2 class="heading" id="eco-title" data-reveal="words">Different capabilities. <em>One connected</em> growth infrastructure.</h2>
-            <p class="lede" data-reveal="fade">
-              Each platform owns one layer of go-to-market. Together they work as a single system — and connect
-              outward to the AI assistants teams already use.
-            </p>
+          <h2 class="heading eco__title" id="eco-title" data-reveal="words">Different capabilities. <em>One connected</em> growth infrastructure.</h2>
+          <p class="eco__lede" data-reveal="fade">Four specialised platforms.<br>One shared infrastructure.</p>
+        </div>
+
+        <div class="eco__right">
+          <span class="eco__rail" aria-hidden="true"></span>
+          <ol class="caps" aria-label="The four platforms">
+            <li class="cap" data-reveal="fade">
+              <span class="cap__n">01</span>
+              <span class="cap__text"><span class="cap__cat">Discovery</span><span class="cap__title">Discover <em>opportunities.</em></span></span>
+              <a class="cap__product" href="https://b2bdata.tech/" data-company="b2bdata">B2BData.tech<span class="cap__arrow" aria-hidden="true">→</span><span class="sr-only"> — view company details</span></a>
+            </li>
+            <li class="cap" data-reveal="fade">
+              <span class="cap__n">02</span>
+              <span class="cap__text"><span class="cap__cat">Engagement</span><span class="cap__title">Engage <em>customers.</em></span></span>
+              <a class="cap__product" href="https://turgo.ai/" data-company="turgo">Turgo.ai<span class="cap__arrow" aria-hidden="true">→</span><span class="sr-only"> — view company details</span></a>
+            </li>
+            <li class="cap" data-reveal="fade">
+              <span class="cap__n">03</span>
+              <span class="cap__text"><span class="cap__cat">Voice</span><span class="cap__title">Power <em>conversations.</em></span></span>
+              <a class="cap__product" href="https://voicecab.tech/" data-company="voicecab">VoiceCab<span class="cap__arrow" aria-hidden="true">→</span><span class="sr-only"> — view company details</span></a>
+            </li>
+            <li class="cap" data-reveal="fade">
+              <span class="cap__n">04</span>
+              <span class="cap__text"><span class="cap__cat">Integration</span><span class="cap__title">Connect <em>systems.</em></span></span>
+              <a class="cap__product" href="https://pipey.tech/" data-company="pipey">Pipey<span class="cap__arrow" aria-hidden="true">→</span><span class="sr-only"> — view company details</span></a>
+            </li>
+          </ol>
+          <!-- Availability labels: keep these accurate to what is live. -->
+          <div class="eco__infra" data-reveal="fade">
+            <p class="eco__infra-name"><svg class="eco__mark" viewBox="4 4 217 217" aria-hidden="true"><path fill="#2DA771" fill-rule="evenodd" d="M115 221 L221 141 L221 137 L197 114 L197 111 L221 88 L221 84 L115 4 L110 4 L4 84 L4 88 L28 111 L28 114 L4 137 L4 141 L110 221 Z M114 168 L111 168 L96 156 L95 111 L89 111 L65 130 L61 129 L40 113 L112 58 L185 112 L164 129 L160 130 L136 111 L130 111 L129 156 Z"/></svg><span>Growstack <span class="eco__infra-sub">Infrastructure</span></span></p>
+            <div class="eco__infra-ai"><span class="eco__infra-label">Integrates with</span>
+              <span class="eco__ai"><svg class="eco__ai-logo eco__ai-logo--openai" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></svg>ChatGPT</span>
+              <span class="eco__ai"><svg class="eco__ai-logo eco__ai-logo--claude" viewBox="0 0 24 24" aria-hidden="true"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></svg>Claude</span>
+            </div>
           </div>
         </div>
 
-        <figure class="system" data-system aria-label="Diagram: B2BData.tech, Turgo.ai, VoiceCab and Pipey connect through Growstack to ChatGPT and Claude.">
-          <svg class="system__wires" data-wires aria-hidden="true"></svg>
-          <ol class="layers">
-            <li class="layer"><span class="layer__n">01</span><span class="layer__verb">Discover opportunities</span><span class="layer__product">B2BData.tech</span></li>
-            <li class="layer"><span class="layer__n">02</span><span class="layer__verb">Engage customers</span><span class="layer__product">Turgo.ai</span></li>
-            <li class="layer"><span class="layer__n">03</span><span class="layer__verb">Power voice conversations</span><span class="layer__product">VoiceCab</span></li>
-            <li class="layer"><span class="layer__n">04</span><span class="layer__verb">Connect systems</span><span class="layer__product">Pipey</span></li>
-          </ol>
-
-          <div class="wire wire--in" aria-hidden="true"></div>
-
-          <div class="hub">
-            <svg class="logo__mark" viewBox="4 4 217 217" aria-hidden="true"><path fill="#2DA771" fill-rule="evenodd" d="M115 221 L221 141 L221 137 L197 114 L197 111 L221 88 L221 84 L115 4 L110 4 L4 84 L4 88 L28 111 L28 114 L4 137 L4 141 L110 221 Z M114 168 L111 168 L96 156 L95 111 L89 111 L65 130 L61 129 L40 113 L112 58 L185 112 L164 129 L160 130 L136 111 L130 111 L129 156 Z"/></svg>
-            <span class="hub__name">Growstack</span>
-            <span class="label">Shared infrastructure</span>
-          </div>
-
-          <div class="wire wire--out" aria-hidden="true"></div>
-
-          <!-- Availability labels: keep these accurate to what is live. -->
-          <ul class="destinations">
-            <li class="destination"><span class="destination__name">ChatGPT</span><br><span class="destination__status">Integration available</span></li>
-            <li class="destination"><span class="destination__name">Claude</span><br><span class="destination__status">Integration available</span></li>
+        <div class="eco__soon" data-reveal="fade">
+          <p class="label">Coming soon</p>
+          <ul class="eco__soon-list">
+            <li><img class="eco__soon-img" src="assets/img/lego-farhana.jpg" alt="Farhana, CEO of Email.Actions" width="48" height="48" loading="lazy" decoding="async"><span class="eco__soon-text"><span class="eco__soon-name">Email<span>.Actions</span></span><span class="eco__soon-person">Farhana · CEO</span></span></li>
+            <li><img class="eco__soon-img" src="assets/img/lego-meghana.jpg" alt="Meghana, CEO of Workflows.Actions" width="48" height="48" loading="lazy" decoding="async"><span class="eco__soon-text"><span class="eco__soon-name">Workflows<span>.Actions</span></span><span class="eco__soon-person">Meghana · CEO</span></span></li>
           </ul>
-        </figure>
-
-        <div class="grid upcoming">
-          <p class="label upcoming__label" data-reveal="fade">Next in the ecosystem</p>
-          <div class="upcoming__item" data-reveal="fade">
-            <span class="upcoming__tag">Coming soon</span>
-            <p class="upcoming__name">Email<span>.Actions</span></p>
-            <p class="upcoming__desc">Intelligent email automation for modern growth teams.</p>
-          </div>
-          <div class="upcoming__item" data-reveal="fade">
-            <span class="upcoming__tag">Coming soon</span>
-            <p class="upcoming__name">Workflows<span>.Actions</span></p>
-            <p class="upcoming__desc">AI workflows that connect tools, intelligence and actions.</p>
-          </div>
         </div>
       </div>
     </section>
@@ -247,8 +333,8 @@
 
         <figure class="vision__figure">
           <div class="vision__media" data-vision-media>
-            <div class="vision__parallax" data-parallax="8">
-              <img class="vision__img" src="assets/img/vision.jpg" srcset="assets/img/vision-sm.jpg 900w, assets/img/vision.jpg 1600w" sizes="100vw" alt="A symmetrical colonnade of raw concrete columns" width="1600" height="1000" loading="lazy" decoding="async">
+            <div class="vision__parallax vision__parallax--still">
+              <img class="vision__img vision__img--colour" src="assets/img/vision-stairs.jpg" srcset="assets/img/vision-stairs-sm.jpg 800w, assets/img/vision-stairs.jpg 1254w" sizes="(min-width: 1024px) 45vw, 100vw" alt="Illustration of a person climbing red stairs towards an open door, with the words: Invest, Build, Support — a stronger ecosystem for real go-to-market impact." width="1254" height="1254" loading="lazy" decoding="async">
             </div>
           </div>
         </figure>
@@ -331,8 +417,6 @@
       <div class="footer__bottom">
         <span>© <span data-year>2026</span> Growstack AI. All rights reserved.</span>
         <span class="footer__credits">Photography via Unsplash:
-          <a href="https://unsplash.com/photos/MgODFmLOaEY" target="_blank" rel="noopener">paper plane</a>,
-          <a href="https://unsplash.com/photos/fCnYbTnJASs" target="_blank" rel="noopener">archive</a>,
           <a href="https://unsplash.com/photos/8gWEAAXJjtI" target="_blank" rel="noopener">telephone</a>,
           <a href="https://unsplash.com/photos/p3P20nfqTg4" target="_blank" rel="noopener">architecture</a>
         </span>
@@ -359,20 +443,25 @@
           <p class="company__headline" data-stagger data-company-headline></p>
           <p class="company__desc" data-stagger data-company-desc></p>
 
-          <div class="company__section" data-stagger>
+          <div class="company__section" data-stagger data-company-caps-wrap>
             <h3 class="label">What it enables</h3>
             <ul class="company__caps" data-company-caps></ul>
           </div>
 
+          <div class="company__section" data-stagger data-company-steps-wrap hidden>
+            <h3 class="label">How it works</h3>
+            <ol class="company__steps" data-company-steps></ol>
+          </div>
+
+          <div class="company__section" data-stagger data-company-facts-wrap hidden>
+            <h3 class="label">At a glance</h3>
+            <dl class="company__facts" data-company-facts></dl>
+          </div>
+
           <div class="company__people" data-stagger>
-            <div class="company__ceo">
-              <span class="company__monogram" aria-hidden="true" data-company-initials></span>
-              <img class="company__photo" data-company-photo src="data:," alt="" width="240" height="240" hidden>
-              <div>
-                <p class="company__ceo-name" data-company-ceo></p>
-                <p class="company__ceo-title" data-company-ceo-title></p>
-                <a class="company__linkedin" data-company-linkedin href="https://www.linkedin.com/in/pallavtamaskar/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span><span class="sr-only">(opens in a new tab)</span></a>
-              </div>
+            <div class="company__team company__est">
+              <span class="company__team-num" data-company-established></span>
+              <span class="label">Established</span>
             </div>
             <div class="company__team">
               <span class="company__team-num" data-company-team></span>
@@ -400,7 +489,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.4/dist/lenis.min.js" defer></script>
-  <script src="js/companies.js" defer></script>
-  <script src="js/main.js" defer></script>
+  <script src="js/companies.js?v=20261201t" defer></script>
+  <script src="js/main.js?v=20261130e" defer></script>
 </body>
 </html>

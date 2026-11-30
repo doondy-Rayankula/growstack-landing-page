@@ -9,8 +9,8 @@ Live preview: https://growstack-gtm-stack.vercel.app
 A single, continuous page in five frames:
 
 1. **Introduction** — headline, positioning, and the brick-built portrait of Prithvi (Founding Investor).
-2. **Portfolio** — Turgo.ai, B2BData.tech, Pipey and VoiceCab. Each card opens a full-screen company view (description, capabilities, CEO, team size, link to the product site). Shareable links: `#turgo`, `#b2bdata`, `#pipey`, `#voicecab`.
-3. **Ecosystem** — how the platforms connect through Growstack to ChatGPT and Claude, plus upcoming products.
+2. **Portfolio** — four screens, one per company, each paired with its CEO's brick-built portrait: Turgo.ai (Pallav Tamaskar), B2BData.tech (Srikanth Inuganti), VoiceCab (Neerja Bhatia) and Pipey (Nagaraj Manne). Company cards open a full-screen company view; CEO portraits link to their LinkedIn. Shareable links: `#turgo`, `#b2bdata`, `#voicecab`, `#pipey`.
+3. **Ecosystem** — the four platforms on one shared Growstack infrastructure, integrations with ChatGPT and Claude, and upcoming products.
 4. **Investment vision**
 5. **Contact** — plus a separate contact page (`contact.html`).
 

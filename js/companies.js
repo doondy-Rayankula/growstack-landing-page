@@ -9,16 +9,36 @@ window.GROWSTACK_COMPANIES = {
     index: '01',
     logo: 'assets/img/logos/turgo.svg',
     name: 'Turgo.ai',
-    category: 'AI Revenue Automation',
-    headline: 'AI agents that accelerate business growth.',
+    category: 'AI Marketing & Revenue Engine',
+    headline: 'Big-company autonomous marketing for B2B SaaS and services.',
     description:
-      'Turgo.ai is an AI-powered B2B marketing and revenue automation platform that uses intelligent AI agents to automate lead generation, multichannel outreach, campaign management and customer acquisition to accelerate business growth.',
-    capabilities: ['Automated lead generation', 'Multichannel outreach', 'Campaign management', 'Customer acquisition'],
+      'An AI marketing and revenue engine for B2B SaaS and services. It builds your ideal customer profile and campaigns from your website, reaches buyers on LinkedIn, email, WhatsApp and ads, and follows up until the meeting is booked — with your approval on every message.',
+    capabilities: [
+      'Customer profile & campaigns',
+      'LinkedIn, email, WhatsApp, ads',
+      'Replies & meetings booked',
+      'You approve every message',
+    ],
+    steps: [
+      { title: 'Learns your business', text: 'your buyers, message and voice, from your website.' },
+      { title: 'Runs every channel', text: 'email, LinkedIn, WhatsApp, content and paid ads.' },
+      { title: 'Books the meeting', text: 'replies handled, follow-ups sent, your CRM kept up to date.' },
+    ],
+    facts: [
+      { label: 'Built for', value: 'B2B SaaS and services companies' },
+      { label: 'Channels', value: 'LinkedIn, email, WhatsApp, ads' },
+      { label: 'Integrations', value: 'HubSpot, Salesforce, Gmail, Slack, Teams' },
+      { label: 'Approach', value: 'AI-run, human-approved' },
+      { label: 'Offices', value: 'Hyderabad, New York, Raleigh' },
+      { label: 'Security', value: 'ISO 27001 · ISO 42001 · GDPR compliant' },
+    ],
     ceo: { name: 'Pallav Tamaskar', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/pallavtamaskar/', photo: 'assets/img/ceo-pallav.jpg' },
-    team: 12,
+    team: 15,
+    established: 'Aug 2024',
     website: 'https://turgo.ai/',
     accent: '#1E2A44', // deep navy
   },
+
   b2bdata: {
     index: '02',
     logo: 'assets/img/logos/b2bdata.svg',
@@ -30,25 +50,13 @@ window.GROWSTACK_COMPANIES = {
     capabilities: ['Company discovery', 'Decision-maker identification', 'Contact data enrichment', 'Targeted prospecting lists'],
     ceo: { name: 'Srikanth Inuganti', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/srikanth-inuganti-032188173/', photo: 'assets/img/ceo-srikanth.jpg' },
     team: 3,
+    established: 'Jun 2026',
     website: 'https://b2bdata.tech/',
     accent: '#34503D', // muted forest green
   },
-  pipey: {
-    index: '03',
-    logo: 'assets/img/logos/pipey.svg',
-    name: 'Pipey',
-    category: 'Integration Infrastructure',
-    headline: 'Connect everything. Automate anything.',
-    description:
-      'Pipey is an integration platform that connects applications, APIs and services, enabling seamless automation, data synchronisation and streamlined workflows across multiple systems.',
-    capabilities: ['Application and API connections', 'Automated workflows', 'Data synchronisation', 'Connected business systems'],
-    ceo: { name: 'Nagaraj Manne', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/nagaraj-manne-17168965/', photo: 'assets/img/ceo-nagaraj.jpg' },
-    team: 4,
-    website: 'https://pipey.tech/',
-    accent: '#3E5068', // slate blue
-  },
+
   voicecab: {
-    index: '04',
+    index: '03',
     logo: 'assets/img/logos/voicecab.svg', logoTile: true, // the mark is already a filled app tile
     name: 'VoiceCab',
     category: 'AI Voice Calling',
@@ -58,7 +66,24 @@ window.GROWSTACK_COMPANIES = {
     capabilities: ['AI-powered voice calling', 'Customer query handling', 'Lead qualification', 'Inbound and outbound calling operations'],
     ceo: { name: 'Neerja Bhatia', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/neerjaarorabhatia/', photo: 'assets/img/ceo-neerja.jpg' },
     team: 3,
+    established: 'Aug 2026',
     website: 'https://voicecab.tech/',
     accent: '#6E5233', // warm bronze
   },
+
+  pipey: {
+    index: '04',
+    logo: 'assets/img/logos/pipey.svg',
+    name: 'Pipey',
+    category: 'Integration Infrastructure',
+    headline: 'Connect everything. Automate anything.',
+    description:
+      'Pipey is an integration platform that connects applications, APIs and services, enabling seamless automation, data synchronisation and streamlined workflows across multiple systems.',
+    capabilities: ['Application and API connections', 'Automated workflows', 'Data synchronisation', 'Connected business systems'],
+    ceo: { name: 'Nagaraj Manne', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/nagaraj-manne-17168965/', photo: 'assets/img/ceo-nagaraj.jpg?v=2' },
+    team: 4,
+    established: 'Sep 2026',
+    website: 'https://pipey.tech/',
+    accent: '#3E5068', // slate blue
+  }
 };
