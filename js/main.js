@@ -379,6 +379,29 @@
       const cardImg = card ? card.querySelector('.card__img') : null;
       if (cardImg) { img.src = cardImg.currentSrc || cardImg.src; img.alt = cardImg.alt; }
       img.classList.toggle('is-colour', !!(cardImg && cardImg.classList.contains('card__img--colour')));
+
+      // Companies whose portfolio image is live artwork (Turgo's logo under the glass lens) show that artwork here too.
+      // The SVG is copied with its ids renamed so the copy's lens animates on its own.
+      const media = img.parentElement;
+      const oldArt = media.querySelector('.lens-art--panel');
+      if (oldArt) oldArt.remove();
+      const art = card ? card.querySelector('.lens-art') : null;
+      media.classList.toggle('has-art', !!art);
+      if (art) {
+        let html = art.outerHTML;
+        ['lensClip', 'lensRing', 'lensFringe', 'lensGlass', 'turgo-art'].forEach((id) => {
+          html = html.split('"' + id + '"').join('"' + id + '-p"')
+                     .split('#' + id + ')').join('#' + id + '-p)')
+                     .split('"#' + id + '"').join('"#' + id + '-p"');
+        });
+        media.insertAdjacentHTML('beforeend', html);
+        const copy = media.lastElementChild;
+        copy.classList.add('lens-art--panel');
+        copy.removeAttribute('data-lens-art');
+        copy.removeAttribute('role');
+        copy.setAttribute('aria-hidden', 'true');
+        copy.setAttribute('viewBox', '290 40 680 680');   // centred on the logo for the tall panel
+      }
       body.style.setProperty('--accent', d.accent);
 
       const logo = q('[data-company-logo]');
