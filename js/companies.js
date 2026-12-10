@@ -7,7 +7,7 @@
 window.GROWSTACK_COMPANIES = {
   turgo: {
     index: '01',
-    logo: 'assets/img/logos/turgo.svg',
+    logo: '/assets/img/logos/turgo.svg',
     name: 'Turgo.ai',
     category: 'AI Marketing & Revenue Engine',
     headline: 'Big-company autonomous marketing for B2B SaaS and services.',
@@ -32,7 +32,7 @@ window.GROWSTACK_COMPANIES = {
       { label: 'Offices', value: 'Hyderabad, New York, Raleigh' },
       { label: 'Security', value: 'ISO 27001 · ISO 42001 · GDPR compliant' },
     ],
-    ceo: { name: 'Pallav Tamaskar', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/pallavtamaskar/', photo: 'assets/img/ceo-pallav.jpg' },
+    ceo: { name: 'Pallav Tamaskar', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/pallavtamaskar/', photo: '/assets/img/ceo-pallav.jpg' },
     team: 15,
     established: 'Aug 2024',
     website: 'https://turgo.ai/',
@@ -41,14 +41,14 @@ window.GROWSTACK_COMPANIES = {
 
   b2bdata: {
     index: '02',
-    logo: 'assets/img/logos/b2bdata.svg',
+    logo: '/assets/img/logos/b2bdata.svg',
     name: 'B2BData.tech',
     category: 'B2B Data Intelligence',
     headline: 'Find the right people. Unlock the right opportunities.',
     description:
       'B2BData.tech is a B2B data intelligence and enrichment platform that helps businesses discover companies, identify decision-makers, enrich contact information and build targeted prospecting lists.',
     capabilities: ['Company discovery', 'Decision-maker identification', 'Contact data enrichment', 'Targeted prospecting lists'],
-    ceo: { name: 'Srikanth Inuganti', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/srikanth-inuganti-032188173/', photo: 'assets/img/ceo-srikanth.jpg' },
+    ceo: { name: 'Srikanth Inuganti', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/srikanth-inuganti-032188173/', photo: '/assets/img/ceo-srikanth.jpg' },
     team: 3,
     established: 'Jun 2026',
     website: 'https://b2bdata.tech/',
@@ -57,14 +57,14 @@ window.GROWSTACK_COMPANIES = {
 
   voicecab: {
     index: '03',
-    logo: 'assets/img/logos/voicecab.svg', logoTile: true, // the mark is already a filled app tile
+    logo: '/assets/img/logos/voicecab.svg', logoTile: true, // the mark is already a filled app tile
     name: 'VoiceCab',
     category: 'AI Voice Calling',
     headline: 'Conversations that move businesses forward.',
     description:
       'VoiceCab is an AI-powered voice calling platform that automates human-like conversations, handles customer queries, qualifies leads and streamlines inbound and outbound calling operations.',
     capabilities: ['AI-powered voice calling', 'Customer query handling', 'Lead qualification', 'Inbound and outbound calling operations'],
-    ceo: { name: 'Neerja Bhatia', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/neerjaarorabhatia/', photo: 'assets/img/ceo-neerja.jpg' },
+    ceo: { name: 'Anudeep Devata', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/devata1989/', photo: '/assets/img/lego-anudeep.jpg' },
     team: 3,
     established: 'Aug 2026',
     website: 'https://voicecab.tech/',
@@ -73,14 +73,14 @@ window.GROWSTACK_COMPANIES = {
 
   pipey: {
     index: '04',
-    logo: 'assets/img/logos/pipey.svg',
+    logo: '/assets/img/logos/pipey.svg',
     name: 'Pipey',
     category: 'Integration Infrastructure',
     headline: 'Connect everything. Automate anything.',
     description:
       'Pipey is an integration platform that connects applications, APIs and services, enabling seamless automation, data synchronisation and streamlined workflows across multiple systems.',
     capabilities: ['Application and API connections', 'Automated workflows', 'Data synchronisation', 'Connected business systems'],
-    ceo: { name: 'Nagaraj Manne', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/nagaraj-manne-17168965/', photo: 'assets/img/ceo-nagaraj.jpg?v=2' },
+    ceo: { name: 'Nagaraj Manne', title: 'Chief Executive Officer', linkedin: 'https://www.linkedin.com/in/nagaraj-manne-17168965/', photo: '/assets/img/ceo-nagaraj.jpg?v=2' },
     team: 4,
     established: 'Sep 2026',
     website: 'https://pipey.tech/',

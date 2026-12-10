@@ -952,3 +952,10 @@ html.company-open, html.company-open body { overflow: hidden; }
   html:not(.lenis) { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
 }
+
+/* CEO card without a photo yet: initials on the card background */
+.ceo__media--initials::before {
+  content: attr(data-initials); position: absolute; inset: 0; display: grid; place-items: center;
+  background: var(--stone); color: var(--ink); font-family: var(--f-serif); font-style: italic; font-size: clamp(56px, 6vw, 110px);
+}
+.ceo__media--initials img { position: relative; z-index: 1; }

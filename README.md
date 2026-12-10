@@ -4,15 +4,18 @@ The marketing site for **Growstack AI**, an investment and venture-building plat
 
 Live preview: https://growstack-gtm-stack.vercel.app
 
-## What's on the page
+## What's on the site
 
-A single, continuous page in five frames:
+**Home (`index.html`, styles in `css/home.css`, script in `js/home.js`)** — its own LEGO-brick design, four frames:
 
-1. **Introduction** — headline, positioning, and the brick-built portrait of Prithvi (Founding Investor).
-2. **Portfolio** — four screens, one per company, each paired with its CEO's brick-built portrait: Turgo.ai (Pallav Tamaskar), B2BData.tech (Srikanth Inuganti), VoiceCab (Neerja Bhatia) and Pipey (Nagaraj Manne). Company cards open a full-screen company view; CEO portraits link to their LinkedIn. Shareable links: `#turgo`, `#b2bdata`, `#voicecab`, `#pipey`.
-3. **Ecosystem** — the four platforms on one shared Growstack infrastructure, integrations with ChatGPT and Claude, and upcoming products.
-4. **Investment vision**
-5. **Contact** — plus a separate contact page (`contact.html`).
+1. **Neerja Bhatia** — hero with her brick portrait: helping B2B companies market and sell, and automating their go-to-market.
+2. **Marketing & sales** — two brick cards: what we do for marketing and for sales.
+3. **GTM automation** — Turgo, ChatGPT or Claude as three bricks on a baseplate, plus what runs on its own.
+4. **Let's talk** — email, contact form, a link to the investor page, and the "growth stack" brick tower.
+
+**Investors (`investors/index.html`, served at `/investors`)** — the original landing page: introduction, portfolio (four companies with their CEOs), ecosystem, investment vision and contact. Company detail views open from the portfolio (`/investors/#turgo`, `#b2bdata`, `#voicecab`, `#pipey`).
+
+**Contact (`contact.html`)** — contact form and direct email.
 
 ## Tech
 

@@ -1,0 +1,40 @@
+/* Growstack AI — home page corner controls: logo top-left, arrow top-right (to the investor page).
+   At the top of the page they show their words; once scrolled they shrink to round buttons. */
+.gs-float {
+  --ink: #171916; --paper: #F4F1EA; --stone: #D9D3C7; --ease: cubic-bezier(.2, .7, .1, 1);
+  position: fixed; inset: 0 0 auto; z-index: 100; pointer-events: none;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 84px; padding-inline: clamp(20px, 4vw, 64px);
+  transition: transform .45s var(--ease);
+}
+.gs-float > a { pointer-events: auto; text-decoration: none; }
+.gs-float.is-away { transform: translateY(-120%); }
+.gs-float__logo {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 48px;
+  color: var(--ink); font-family: "General Sans", "Inter", sans-serif; font-size: 19px; font-weight: 500; letter-spacing: -.02em;
+  border-radius: 999px; transition: width .45s var(--ease), padding .45s var(--ease), background-color .35s, box-shadow .35s, color .35s;
+}
+.gs-float__logo svg { width: 28px; height: 28px; flex: none; transition: width .45s var(--ease), height .45s var(--ease); }
+.gs-float__logo span, .gs-float__label { transition: opacity .25s, max-width .45s var(--ease); max-width: 160px; overflow: hidden; white-space: nowrap; }
+.gs-float__arrow {
+  display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 6px 0 18px; border-radius: 999px;
+  background: var(--ink); color: var(--paper); font-family: "Inter", sans-serif; font-size: 14px; font-weight: 500;
+  transition: padding .45s var(--ease), gap .45s var(--ease), background-color .35s, color .35s;
+}
+.gs-float__icon { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--paper); color: var(--ink); font-size: 16px; transition: transform .35s var(--ease), background-color .35s, color .35s; }
+.gs-float__arrow:hover .gs-float__icon { transform: translate(2px, -2px); }
+
+/* scrolled: round buttons only */
+.gs-float.is-mini .gs-float__logo { width: 48px; gap: 0; background: var(--paper); box-shadow: 0 0 0 1px var(--stone); }
+.gs-float.is-mini .gs-float__logo svg { width: 24px; height: 24px; }
+.gs-float.is-mini .gs-float__logo span, .gs-float.is-mini .gs-float__label { opacity: 0; max-width: 0; }
+.gs-float.is-mini .gs-float__arrow { padding: 0; gap: 0; width: 48px; justify-content: center; }
+.gs-float.is-mini .gs-float__icon { background: transparent; color: var(--paper); }
+/* over dark sections the colours flip */
+.gs-float.is-dark .gs-float__logo { color: var(--paper); }
+.gs-float.is-dark.is-mini .gs-float__logo { background: var(--ink); box-shadow: 0 0 0 1px #3A403A; }
+.gs-float.is-dark .gs-float__arrow { background: var(--paper); color: var(--ink); }
+.gs-float.is-dark .gs-float__icon { background: var(--ink); color: var(--paper); }
+.gs-float.is-dark.is-mini .gs-float__icon { background: transparent; color: var(--ink); }
+.gs-float a:focus-visible { outline: 2px solid #2DA771; outline-offset: 3px; }
+@media (max-width: 680px) { .gs-float { height: 68px; } }
