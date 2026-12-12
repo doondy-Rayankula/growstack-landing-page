@@ -26,7 +26,7 @@
   };
   if (!calm) $$('.h1, .h2, .book__title').forEach((h) => { splitWords(h); h.setAttribute('data-words', ''); h.setAttribute('data-in', ''); });
 
-  ['.steps', '.split', '.stats'].forEach((g) => $$(g).forEach((wrap) => [...wrap.children].forEach((c, i) => c.style.setProperty('--i', i))));
+  ['.dl', '.tl', '.split', '.stats'].forEach((g) => $$(g).forEach((wrap) => [...wrap.children].forEach((c, i) => c.style.setProperty('--i', i))));
 
   const show = (el) => el.classList.add('is-in');
   const items = [...$$('[data-in]'), ...$$('[data-line]')];
@@ -56,6 +56,41 @@
     }));
   };
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+
+  // Engagement tabs
+  const tabs = $$('.eng__tab'), panels = $$('.eng__panel');
+  if (tabs.length) {
+    const DUR = 7000; let cur = 0, timer = null, auto = !calm;
+    const go = (i, focus) => {
+      cur = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, k) => { const on = k === cur; t.classList.toggle('is-on', on); t.classList.remove('is-run'); t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+      panels.forEach((p, k) => p.classList.toggle('is-on', k === cur));
+      if (focus) tabs[cur].focus();
+      if (auto) { void tabs[cur].offsetWidth; tabs[cur].style.setProperty('--dur', DUR + 'ms'); tabs[cur].classList.add('is-run'); clearTimeout(timer); timer = setTimeout(() => go(cur + 1), DUR); }
+    };
+    const stop = () => { auto = false; clearTimeout(timer); tabs.forEach((t) => t.classList.remove('is-run')); };
+    tabs.forEach((t, k) => {
+      t.addEventListener('click', () => { stop(); go(k); });
+      t.addEventListener('keydown', (e) => {
+        const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
+        if (d) { e.preventDefault(); stop(); go(cur + d, true); }
+      });
+    });
+    const eng = $('.eng');
+    if (auto && 'IntersectionObserver' in window) {
+      const eio = new IntersectionObserver(([en]) => { if (en.isIntersecting && auto) { go(cur); } else clearTimeout(timer); }, { threshold: 0.4 });
+      eio.observe(eng);
+      eng.addEventListener('mouseenter', () => { if (auto) { clearTimeout(timer); tabs[cur].classList.remove('is-run'); } });
+      eng.addEventListener('mouseleave', () => { if (auto) go(cur); });
+    }
+  }
+
+  // background photo settle-in
+  const bgs = $$('.disc, .how');
+  if ('IntersectionObserver' in window && !calm) {
+    const bio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); bio.unobserve(e.target); } }), { threshold: 0.2 });
+    bgs.forEach((el) => bio.observe(el));
+  } else bgs.forEach((el) => el.classList.add('is-seen'));
 
   const year = $('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
