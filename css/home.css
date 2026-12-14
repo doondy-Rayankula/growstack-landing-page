@@ -41,6 +41,10 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 
 /* calls to action: one primary, the rest quiet links */
 .ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; }
+.cta-wrap { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.cta-note { padding-left: 4px; font-family: var(--f-ui); font-size: 13px; color: var(--mute); }
+.hero .ctas { align-items: flex-start; }
+.hero .ctas .link { margin-top: 14px; }
 .cta { display: inline-flex; align-items: center; gap: 12px; padding: 15px 24px; border-radius: 999px; background: var(--ink); color: var(--ivory); font-family: var(--f-ui); font-size: 15px; font-weight: 500; transition: background-color .35s, transform .45s var(--ease); }
 .cta:hover { background: var(--green-deep); }
 .cta span { display: inline-block; transition: transform .4s var(--ease); }
@@ -70,7 +74,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .portrait__frame::before { content: ""; position: absolute; left: -22px; top: 22px; right: 22px; bottom: -22px; z-index: -1; border-radius: 24px; background: var(--sand); }
 .portrait figcaption { display: flex; justify-content: space-between; flex-wrap: wrap; row-gap: 6px; gap: 12px; margin-top: 44px; padding-top: 14px; border-top: 1px solid var(--ink); font-family: var(--f-ui); font-size: 12px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
 .portrait figcaption span { white-space: nowrap; }
-.portrait figcaption span:last-child { color: var(--mute); }
+.portrait figcaption span:nth-child(2) { color: var(--mute); }
+.portrait figcaption .portrait__note { flex-basis: 100%; margin-top: 6px; font-family: var(--f-serif); font-style: italic; font-size: clamp(15px, min(1.15vw, 2vh), 18px); font-weight: 400; letter-spacing: 0; text-transform: none; line-height: 1.4; color: var(--green-deep); white-space: normal; }
 
 /* 02 — approach */
 .split { display: grid; grid-template-columns: 1fr 1fr; margin-top: clamp(36px, 6vh, 72px); border-radius: 22px; overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
@@ -100,10 +105,8 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .disc .disc__lead { font-size: clamp(18px, min(1.55vw, 2.8vh), 26px); font-weight: 600; line-height: 1.4; letter-spacing: -.012em; color: var(--ink); max-width: 30ch; }
 .disc::before, .how::before { content: ""; position: absolute; inset: -4% 0; z-index: -2; background-size: cover; background-repeat: no-repeat; transform: scale(1.06); transition: transform 2.4s var(--ease); }
 .disc::after, .how::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
-.disc.is-seen::before, .how.is-seen::before { transform: scale(1); }
-.disc::before { background-image: url("../assets/img/bg-light.jpg"); background-position: 30% 50%; transform: scaleX(-1) scale(1.06); filter: sepia(.28) saturate(.9) brightness(1.04); }
-.disc.is-seen::before { transform: scaleX(-1) scale(1); }
-.disc::after { background: linear-gradient(90deg, rgba(236, 230, 218, .97) 0%, rgba(236, 230, 218, .88) 38%, rgba(236, 230, 218, .55) 75%, rgba(236, 230, 218, .4) 100%), linear-gradient(180deg, rgba(236, 230, 218, .5) 0%, rgba(236, 230, 218, 0) 40%); }
+.disc::before { background: radial-gradient(55% 75% at 88% 12%, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%), radial-gradient(50% 60% at 0% 100%, rgba(30, 92, 67, .07), rgba(30, 92, 67, 0) 70%); transform: none; transition: none; }
+.disc::after { display: none; }
 .how::before { background-image: url("../assets/img/bg-dunes.jpg"); background-position: 50% 62%; filter: contrast(1.12) brightness(.97); }
 .how::after { background: linear-gradient(180deg, rgba(251, 249, 244, .96) 0%, rgba(251, 249, 244, .82) 30%, rgba(251, 249, 244, .42) 66%, rgba(251, 249, 244, .08) 100%); }
 .dl { list-style: none; margin-top: clamp(22px, 5vh, 72px); border-bottom: 1px solid rgba(23, 25, 22, .18); }
@@ -130,6 +133,7 @@ em { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-s
 .stack__own { font-size: clamp(18px, 1.5vw, 24px); font-weight: 500; letter-spacing: -.015em; }
 .stack__own em { color: var(--mint); }
 .stack__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; font-family: var(--f-ui); font-size: 14px; }
+.stack__note { font-family: var(--f-sans); font-size: clamp(16px, min(1.3vw, 2.4vh), 21px); font-weight: 500; letter-spacing: -.01em; color: rgba(244, 241, 234, .92); }
 .stack__k { font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(244, 241, 234, .5); }
 .stack__k + .tool { margin-right: 8px; }
 .tool { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px; border-radius: 999px; background: rgba(244, 241, 234, .08); }
@@ -228,6 +232,8 @@ body::after { content: ""; position: fixed; inset: -50%; z-index: 200; pointer-e
   .hero .tag { margin-bottom: clamp(14px, 2.4vh, 32px); }
   .hero .lead { margin-top: clamp(14px, 2.6vh, 32px); }
   .hero .ctas { margin-top: clamp(18px, 3.4vh, 44px); }
+  .hero .portrait { width: min(100%, calc((100svh - 330px) * .8)); }
+  .portrait figcaption { margin-top: clamp(22px, 3.6vh, 44px); }
 }
 /* Frame 2: fit one screen on desktop */
 @media (min-width: 1024px) and (orientation: landscape) {

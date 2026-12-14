@@ -86,7 +86,7 @@
   }
 
   // background photo settle-in
-  const bgs = $$('.disc, .how');
+  const bgs = $$('.how');
   if ('IntersectionObserver' in window && !calm) {
     const bio = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-seen'); bio.unobserve(e.target); } }), { threshold: 0.2 });
     bgs.forEach((el) => bio.observe(el));
